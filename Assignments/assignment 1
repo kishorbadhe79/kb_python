@@ -1,0 +1,65 @@
+1. Who developed Python and why? one major difference between Python and C for program execution.
+
+Ans. Guido van Rossum developed Python... He designed it to make it easy to read like plain English.  
+
+Difference Python vs. C:
+though CPython is Python based on C but main diffrence is Python 
+
+
+
+2. Explain the Python build process .....
+ANs: Process the interpreter compiles .py source code into bytecode, the PVM reads and executes those bytecode instructions.
+
+ 
+
+3. What is bytecode in Python? Where stored and why use it?
+Ans: Bytecode is a low-level, intermediate version of source code. It is executed by the PVM.
+Python caches their bytecode as .pyc files inside a __pycache__ folder in the same directory.  
+The same bytecode can execute on any operating system that has a compatible PVM.
+
+
+4. Is Python a compiled language or an interpreted language? Justify your answer with execution steps.
+Ans: Python uses both compilation and interpretation, compilation happens automatically behind the scenes.
+ 
+
+5. What is the purpose of the __pycache__ folder?
+Ans: The __pycache__ folder stores compiled bytecode files (.pyc) for imported Python modules. 
+
+6. Python is dynamically typed language. code example....
+Ans: Dynamic typing means you do not need to declare a variable's data type in advance. 
+
+Exampl:
+myAge = 109
+print(type(myAge))    (Output: integer of variable <class 'int'>)
+
+myName = "Hello!"  
+print(type(myName))    (Output: string <class 'str'>)
+
+
+
+7. Explain why Python is considered:
+ANSWER: feature of python like Simple and easy to learn, free and open source, Platform Independent, Portable, automatic memory manageemnt.
+
+
+8. What do you understand by “Indentation-specific language”? Why is indentation mandatory in Python?
+ANSWER: instead of curly braces { } to group statements or functions, Python uses leading whitespace (indentation) to define code blocks.
+Indentation tells the interpreter which lines belong, like if statements, functions etc.
+
+
+9. What will happen if indentation is not maintained properly? small code snippet.
+ANSWER: If indentation is missing, Python stop and show error before execution.
+
+Exaample:
+score = 80
+if score > 50:
+print("You passed!")  # Missing indentation inside the 'if' block
+ 
+ errorr will shown
+
+ 
+10. Python supports multiple programming paradigms. Name any three paradigms and explain one in brief.
+ANSWER: Three major paradigms supported by Python are:
+Object-Oriented Programming (OOP)
+Procedural Programming
+Functional Programming
+
