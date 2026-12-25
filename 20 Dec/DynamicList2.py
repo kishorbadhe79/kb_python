@@ -1,0 +1,21 @@
+
+def Summation(values):
+    print("Value from summation function:", values) 
+
+
+def main():
+    Data=[]
+
+    size = int(input("How many Elements? "))
+
+    print("please enter the elements")
+
+    for i in range(size):
+        No = int(input("insert number "))
+        Data.append(No)
+        
+    Summation(Data)
+
+
+if __name__ == "__main__":
+    main()

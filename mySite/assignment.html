@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Read a Python learning assignment.">
+    <title>Assignment | Python Learning</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">Python<span class="brand-extra"> Learning</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Journal</a>
+          <!-- <a href="notes.html"><span class="nav-full">Tuition Notes</span><span class="nav-short">Tuition</span></a> -->
+          <a href="understanding.html"><span class="nav-full">Revision guide</span><span class="nav-short">Guide</span></a>
+          <a href="quiz.html">Quiz</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span aria-hidden="true">☾</span></button>
+      </div>
+    </header>
+
+    <main id="main" class="page assignment-page">
+      <a class="back-link" href="index.html">← Back to assignments</a>
+      <p class="eyebrow" id="assignment-eyebrow">Assignment</p>
+      <h1 id="assignment-title">Loading assignment…</h1>
+      <div id="assignment-status" class="status" role="status" aria-live="polite"></div>
+      <pre id="assignment-content" class="assignment-content" hidden></pre>
+      <a id="original-file" class="text-link" hidden>Open original file</a>
+    </main>
+
+    <footer class="site-footer">Python learning journal</footer>
+  </body>
+</html>

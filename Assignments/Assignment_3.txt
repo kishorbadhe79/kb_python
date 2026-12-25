@@ -1,0 +1,153 @@
+#---------------------- QUESTION & ANSWER 1 -----------------------------#
+
+1. What is a user defined function? Write a function to accept two numbers and return their multiplication.
+
+ANS: User defined function is a function which we write by ourself using def keyword for one specific task. It runs only when we call it.
+
+def Multiply(no1, no2):
+    return no1 * no2
+
+ans = Multiply(4, 5)
+print(ans)         # 20
+
+
+#---------------------- QUESTION & ANSWER 2 -----------------------------#
+
+2. What is the difference between a function with parameters and a function without parameters? Give one example of each.
+
+ANS:
+With parameters    : takes values from the caller so same function can work on different values.
+Without parameters : takes nothing, do same work every time.
+
+def Display():
+    print("Jay Ganesh")
+
+def Add(value1, value2):
+    return value1 + value2
+
+Display()
+print(Add(10, 20))     # 30
+
+
+#---------------------- QUESTION & ANSWER 3 -----------------------------#
+
+3. Predict the output
+
+def fun():
+    x = 10
+    print(x)
+
+fun()
+print(x)
+
+ANS:
+10
+then NameError: name 'x' is not defined
+
+x is local variable, it lives only inside fun(). outside the function python cant find it.
+
+
+#---------------------- QUESTION & ANSWER 4 -----------------------------#
+
+4. Write a function that does not return anything but prints a message. Explain the default return value of such a function.
+
+ANS:
+def Marvellous1():
+    print("Inside Marvellous1")
+
+ret = Marvellous1()
+print(ret)        # None
+
+if there is no return statement then function gives None by default.
+
+
+#---------------------- QUESTION & ANSWER 5 -----------------------------#
+
+5. What is the difference between print() and return? Explain with a function example.
+
+ANS:
+print()  : only shows value on screen, caller dont get anything.
+return   : sends the value back to the caller so we can store it and use it again.
+
+def AddPrint(a, b):
+    print(a + b)
+
+def AddReturn(a, b):
+    return a + b
+
+ret1 = AddPrint(10, 20)      # shows 30
+ret2 = AddReturn(10, 20)     # shows nothing
+
+print(ret1)                  # None
+print(ret2)                  # 30
+print(ret2 + 5)              # 35
+
+
+#---------------------- QUESTION & ANSWER 6 -----------------------------#
+
+6. Write a program to display data type, memory address and size in bytes of a variable entered by the user.
+
+ANS:
+from sys import getsizeof
+
+def main():
+    value = input("Enter any value : ")
+
+    print("Data type :", type(value))
+    print("Address   :", id(value))
+    print("Size      :", getsizeof(value))
+
+if __name__ == "__main__":
+    main()
+
+# input() always gives str. For number use int(input()) then type will be int
+
+
+#---------------------- QUESTION & ANSWER 7 -----------------------------#
+
+7. Predict the output
+
+a = 5
+print(type(a))
+a = 5.5
+print(type(a))
+a = "Python"
+print(type(a))
+
+ANS:
+<class 'int'>
+<class 'float'>
+<class 'str'>
+
+Its dynamic typing, same variable a can hold different type of value.
+
+
+#---------------------- QUESTION & ANSWER 8 -----------------------------#
+
+8. Explain why x = 100 works without declaration. Compare with C or Java.
+
+ANS: Python find the type from the value (100 is int) so no need to declare.
+
+C / Java : int x = 100;   -> type is must and it is fixed
+Python   : x = 100        -> no type needed
+
+
+#---------------------- QUESTION & ANSWER 9 -----------------------------#
+
+9. What is the difference between x = 10 and x = "Ten"? Is this allowed? Why?
+
+ANS: Yes allowed.
+x = 10      -> x points to int
+x = "Ten"   -> now x points to str
+
+In Python type is of the value not of the variable name, variable just refer to value. In C or Java it gives error.
+
+
+#---------------------- QUESTION & ANSWER 10 -----------------------------#
+
+10. Explain how Python manages memory automatically. Why does the programmer not need to explicitly allocate or free memory?
+
+ANS: Python has its own memory manager. It gives memory when object is created (x = 100).
+It counts how many variables refer to the object (reference count) and when count becomes 0, garbage collector free that memory.
+
+So no malloc() / free() like C, programmer need not worry about memory.

@@ -1,0 +1,125 @@
+#---------------------- QUESTION & ANSWER 1 -----------------------------#
+
+1. What are bytes in Python? Why are they immutable?
+
+ANS: bytes is a sequence of numbers from 0 to 255, each number is one byte. Used for binary data like images, files.
+
+b = b"ABC"
+print(b[0])        # 65
+
+They are immutable so data stays fixed and safe.
+
+
+#---------------------- QUESTION & ANSWER 2 -----------------------------#
+
+2. Predict the output
+
+b = bytes([65, 66, 67])
+print(b)
+
+ANS: b'ABC'
+
+65 = A, 66 = B, 67 = C (ASCII values)
+
+
+#---------------------- QUESTION & ANSWER 3 -----------------------------#
+
+3. What is the difference between bytes and bytearray? Mention mutability and use cases.
+
+ANS:
+bytes     : immutable, for fixed binary data
+bytearray : mutable, for binary data which need changes
+
+bytes([65, 66, 67])
+bytearray([65, 66, 67])
+
+
+#---------------------- QUESTION & ANSWER 4 -----------------------------#
+
+4. Predict the output
+
+ba = bytearray([65, 66, 67])
+ba[0] = 97
+print(ba)
+
+ANS: bytearray(b'aBC')
+
+bytearray is mutable so first byte 65 (A) changed to 97 (a).
+
+
+#---------------------- QUESTION & ANSWER 5 -----------------------------#
+
+5. What is None in Python? Is it the same as 0, False, or an empty string?
+
+ANS: None means no value. Its type is NoneType. Function without return gives None.
+
+No, not same as 0, False or "". Those are real values and None is nothing.
+
+print(None == 0)       # False
+print(None == "")      # False
+
+
+#---------------------- QUESTION & ANSWER 6 -----------------------------#
+
+6. Predict the output
+
+x = None
+print(type(x))
+print(x == False)
+
+ANS:
+<class 'NoneType'>
+False
+
+None is not equal to False, but in if condition both works as False.
+
+
+#---------------------- QUESTION & ANSWER 7 -----------------------------#
+
+7. What is the Boolean data type in Python? List all values that evaluate to False.
+
+ANS: bool has only two values True and False, used in if and while conditions.
+
+Values which are False:
+False, None, 0, 0.0, "" (empty string), [] , () , {} , set() , range(0)
+
+All other values are True. Can check with bool(value).
+
+
+#---------------------- QUESTION & ANSWER 8 -----------------------------#
+
+8. What is a set in Python?
+
+ANS: Set is unordered collection of unique elements.
+> no duplicates
+> no index
+> mutable (add / remove allowed)
+
+Use cases: remove duplicates, membership check, unique visitors
+
+numbers = {10, 20, 30}
+numbers.add(40)
+numbers.remove(20)
+
+
+#---------------------- QUESTION & ANSWER 9 -----------------------------#
+
+9. Predict the output
+
+s = {10, 20, 30, 10, 20}
+print(s)
+
+ANS: {10, 20, 30}   (order can be different)
+
+set keep only one copy of each value so duplicate 10 and 20 are removed.
+
+
+#---------------------- QUESTION & ANSWER 10 -----------------------------#
+
+10. What is dynamic typing in Python?
+
+ANS: We dont need to declare type of variable, python decide it from the value at run time. Same variable can hold other type later.
+
+x = 10          # int
+x = "Python"    # now str
+print(type(x))  # <class 'str'>

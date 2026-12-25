@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Short Python quizzes built from your revision notes, with instant feedback and a mistakes review.">
+    <meta name="color-scheme" content="light dark">
+    <title>Quiz: Python Practicals | Python Learning</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+    <script src="common.js" defer></script>
+    <script src="quiz.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">Python<span class="brand-extra"> Learning</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Journal</a>
+          <!-- <a href="notes.html"><span class="nav-full">Tuition Notes</span><span class="nav-short">Tuition</span></a> -->
+          <a href="understanding.html"><span class="nav-full">Revision guide</span><span class="nav-short">Guide</span></a>
+          <a href="quiz.html" aria-current="page">Quiz</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span aria-hidden="true">☾</span></button>
+      </div>
+    </header>
+
+    <main id="main" class="quiz-page">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="index.html">Journal</a></li>
+          <li><a href="understanding.html">Revision guide</a></li>
+          <li aria-current="page">Quiz</li>
+        </ol>
+      </nav>
+
+      <div id="quiz-loading" class="skeleton" role="status" aria-label="Loading the quiz"><span></span><span></span></div>
+      <div id="quiz-error" class="load-error" role="alert" hidden></div>
+
+      <section id="quiz-setup" hidden aria-labelledby="setup-title">
+        <div class="quiz-head">
+          <h1 id="setup-title">Quiz yourself</h1>
+          <p class="quiz-lead" id="quiz-summary"></p>
+          <div class="overall" aria-live="polite">
+            <div class="overall-bar"><span id="overall-fill"></span></div>
+            <span class="overall-text" id="overall-text"></span>
+          </div>
+        </div>
+
+        <div class="quiz-panel">
+          <div class="panel-head">
+            <h2><span class="step">1</span>Choose topics</h2>
+            <div class="panel-tools">
+              <button type="button" class="link-button" id="pick-all">All</button>
+              <button type="button" class="link-button" id="pick-none">None</button>
+            </div>
+          </div>
+          <ul id="quiz-topics" class="topic-picks"></ul>
+        </div>
+
+        <div class="quiz-panel">
+          <div class="panel-head"><h2 id="mode-label"><span class="step">2</span>Choose a mode</h2></div>
+          <div class="mode-cards" role="radiogroup" aria-labelledby="mode-label" id="mode-group">
+            <button type="button" role="radio" data-mode="practice" aria-checked="false">
+              <strong>Practice</strong>
+              <span>See the answer and why after every question. Go back any time to review or change an answer.</span>
+            </button>
+            <button type="button" role="radio" data-mode="test" aria-checked="false">
+              <strong>Test</strong>
+              <span>Answer first, see the score and explanations at the end. Skip, go back and change answers freely.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-panel">
+          <div class="panel-head"><h2 id="count-label"><span class="step">3</span>How many questions</h2></div>
+          <div class="segmented" role="group" aria-labelledby="count-label" id="count-group">
+            <button type="button" data-count="5">5</button>
+            <button type="button" data-count="10">10</button>
+            <button type="button" data-count="20">20</button>
+            <button type="button" data-count="0">All</button>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <span class="selection-summary" id="selection-summary" aria-live="polite"></span>
+          <div class="action-buttons">
+            <button type="button" class="button" id="start-missed">Review missed</button>
+            <button type="button" class="button button-primary" id="start-quiz">Start quiz</button>
+          </div>
+        </div>
+
+        <details class="quiz-warnings" id="quiz-warnings" hidden>
+          <summary id="warnings-summary"></summary>
+          <ul id="warnings-list"></ul>
+        </details>
+
+        <p class="quiz-foot">
+          <button type="button" class="link-button" id="reset-history">Reset quiz history</button>
+          <span>· Add questions in <code>Assignments/Quiz</code> and they appear here.</span>
+        </p>
+      </section>
+
+      <section id="quiz-run" hidden aria-label="Quiz in progress">
+        <div class="run-bar">
+          <span class="mode-badge" id="run-mode"></span>
+          <span id="run-count" class="run-count"></span>
+          <div class="run-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="run-progress"><span id="run-fill"></span></div>
+          <button type="button" class="link-button" id="quit-quiz">Quit</button>
+        </div>
+
+        <ol class="q-nav" id="q-nav" aria-label="Jump to a question"></ol>
+
+        <article class="question-card">
+          <p class="question-topic" id="q-topic"></p>
+          <h2 class="question-text" id="q-text" tabindex="-1"></h2>
+          <div id="q-code"></div>
+          <ul class="answer-list" id="q-options" role="radiogroup" aria-labelledby="q-text"></ul>
+          <div class="feedback" id="q-feedback" role="status" hidden></div>
+        </article>
+
+        <div class="run-footer">
+          <button type="button" class="button" id="q-back">← Back</button>
+          <span class="shortcut-hint" id="q-hint"></span>
+          <button type="button" class="button button-primary" id="q-next">Next →</button>
+        </div>
+      </section>
+
+      <section id="quiz-result" hidden aria-labelledby="result-title">
+        <div class="result-hero">
+          <div class="progress-ring result-ring" id="result-ring" role="img"><span id="result-percent"></span></div>
+          <div>
+            <h1 id="result-title"></h1>
+            <p class="quiz-lead" id="result-message"></p>
+          </div>
+        </div>
+
+        <div class="quiz-panel">
+          <div class="panel-head"><h2>By topic</h2></div>
+          <ul class="result-topics" id="result-topics"></ul>
+        </div>
+
+        <div class="quiz-panel" id="missed-panel">
+          <div class="panel-head">
+            <h2 id="missed-title">Review answers</h2>
+            <div class="segmented" role="group" aria-label="Which answers to show" id="review-filter">
+              <button type="button" data-filter="missed" aria-pressed="false">Missed</button>
+              <button type="button" data-filter="all" aria-pressed="false">All</button>
+            </div>
+          </div>
+          <ol class="missed-list" id="missed-list"></ol>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="button button-primary" id="retry-missed">Retry missed</button>
+          <button type="button" class="button" id="new-quiz">New quiz</button>
+          <a class="button" href="understanding.html" id="back-to-guide">Back to the guide</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Python learning journal · Small programs, practised often.</footer>
+  </body>
+</html>

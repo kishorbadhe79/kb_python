@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Python learning notes and assignments.">
+    <title>Kishor Badhe : Python Learning | Assignments Marvellous</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">Python<span class="brand-extra"> Learning</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Journal</a>
+          <!-- <a href="notes.html"><span class="nav-full">Tuition Notes</span><span class="nav-short">Tuition</span></a> -->
+          <a href="understanding.html"><span class="nav-full">Revision guide</span><span class="nav-short">Guide</span></a>
+          <a href="quiz.html">Quiz</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span aria-hidden="true">☾</span></button>
+      </div>
+    </header>
+
+    <main id="main" class="page">
+      <section class="intro">
+        <p class="eyebrow">Learning journal</p>
+        <h1>Python assignments</h1>
+        <p class="intro-copy">
+          Browse my Python coursework and open an assignment to read the questions and answers.
+        </p>
+      </section>
+
+      <div class="feature-cards">
+        <a class="study-guide-card" href="understanding.html">
+          <span class="study-guide-icon" aria-hidden="true">01</span>
+          <span class="study-guide-copy">
+            <span class="eyebrow">Your revision guide</span>
+            <span class="study-guide-title">Python practicals, understood</span>
+            <span class="card-description">Review the core ideas, track your progress, and connect them to AI, ML and data science.</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">Read guide →</span>
+        </a>
+        <a class="study-guide-card" href="quiz.html">
+          <span class="study-guide-icon" aria-hidden="true">?</span>
+          <span class="study-guide-copy">
+            <span class="eyebrow">Test yourself</span>
+            <span class="study-guide-title">Python quiz</span>
+            <span class="card-description">Short questions from your notes, with instant feedback and a review of what you missed.</span>
+          </span>
+          <span class="card-arrow" aria-hidden="true">Start quiz →</span>
+        </a>
+      </div>
+
+      <section aria-labelledby="assignments-heading">
+        <div class="section-heading">
+          <div class="heading-title">
+            <h2 id="assignments-heading">Assignments</h2>
+            <span id="assignment-count" class="count"></span>
+          </div>
+          <div class="list-search">
+            <label class="visually-hidden" for="assignment-search">Search assignments</label>
+            <input id="assignment-search" class="search" type="search" placeholder="Search assignments…" autocomplete="off">
+          </div>
+        </div>
+        <div id="assignment-list" class="assignment-list"></div>
+        <p id="no-results" class="empty-state" hidden>No assignments match your search.</p>
+      </section>
+
+      <p class="source-note">
+        Assignment content is shown from the files in the
+        <a href="https://github.com/kishorbadhe79/kb_python/tree/practice/Assignments">Assignments folder</a>.
+      </p>
+    </main>
+
+    <footer class="site-footer">Python learning journal</footer>
+  </body>
+</html>

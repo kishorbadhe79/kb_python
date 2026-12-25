@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A practical revision guide built from the tuition notes and assignments: Python basics, data types, control flow, functions, lambdas, modules and multitasking, with links to AI, ML and data science work.">
+    <meta name="color-scheme" content="light dark">
+    <title>Revision Guide: Python Practicals | Python Learning</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="understanding.css">
+    <script src="common.js" defer></script>
+    <script src="understanding.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">Python<span class="brand-extra"> Learning</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Journal</a>
+          <!-- <a href="notes.html"><span class="nav-full">Tuition Notes</span><span class="nav-short">Tuition</span></a> -->
+          <a href="understanding.html" aria-current="page"><span class="nav-full">Revision guide</span><span class="nav-short">Guide</span></a>
+          <a href="quiz.html">Quiz</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><span aria-hidden="true">☾</span></button>
+      </div>
+    </header>
+
+    <main id="main" class="guide-page">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="index.html">Journal</a></li>
+          <li aria-current="page">Revision guide</li>
+        </ol>
+      </nav>
+
+      <section class="guide-hero" aria-labelledby="guide-title">
+        <div class="hero-copy">
+          <h1 id="guide-title">Python practicals, understood</h1>
+          <p class="guide-lead">Core ideas from your tuition notes and assignments, linked to AI, ML and data science. One topic at a time.</p>
+        </div>
+        <div class="hero-progress" aria-label="Your revision progress">
+          <div class="progress-ring" id="progress-ring" role="img" aria-label="0% reviewed"><span id="progress-percent">0%</span></div>
+          <div>
+            <p class="progress-label" id="progress-label">Loading…</p>
+            <p class="progress-meta"><span id="stat-topics">– topics</span><span id="stat-code">– examples</span><span id="stat-practice">– exercises</span></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-layout">
+        <details class="guide-sidebar" id="guide-sidebar" open>
+          <summary class="sidebar-summary">Topics &amp; search</summary>
+          <div class="search-field">
+            <label class="visually-hidden" for="topic-search">Find a topic</label>
+            <input id="topic-search" class="search" type="search" placeholder="Search topics" autocomplete="off">
+            <kbd class="search-hint" aria-hidden="true">/</kbd>
+          </div>
+          <p id="topic-search-status" class="search-status" aria-live="polite"></p>
+
+          <nav aria-label="Topics">
+            <ol id="guide-toc" class="toc-list"></ol>
+          </nav>
+
+          <div class="sidebar-footer">
+            <p class="shortcut-hint"><kbd>←</kbd> <kbd>→</kbd> change topic · <kbd>/</kbd> search</p>
+            <a id="guide-source" href="https://raw.githubusercontent.com/kishorbadhe79/kb_python/practice/Assignments/Understanding" target="_blank" rel="noopener">Original notes ↗</a>
+            <button class="link-button" id="reset-progress" type="button">Reset my progress</button>
+          </div>
+        </details>
+
+        <div class="guide-main">
+          <div class="guide-toolbar" id="guide-toolbar">
+            <a class="button button-primary" id="continue-button" href="#overview">Start</a>
+            <div class="segmented" role="group" aria-label="Reading view">
+              <button type="button" id="view-focus" aria-pressed="true">One topic</button>
+              <button type="button" id="view-all" aria-pressed="false">All topics</button>
+            </div>
+            <a class="button" href="quiz.html">Take a quiz</a>
+          <button class="button" id="recall-toggle" type="button" aria-pressed="false" title="Hide code until you click it, so you can test yourself">Recall mode</button>
+          </div>
+
+          <div id="guide-loading" class="skeleton" role="status" aria-label="Loading the revision guide"><span></span><span></span></div>
+          <div id="guide-error" class="load-error" role="alert" hidden></div>
+          <article id="guide-article" class="guide-article" hidden></article>
+          <p id="guide-empty" class="empty-results" hidden>
+            No topics match your search.
+            <button class="link-button" id="clear-search" type="button">Clear search</button>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">Python learning journal · Small programs, practised often.</footer>
+  </body>
+</html>

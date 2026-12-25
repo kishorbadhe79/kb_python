@@ -1,0 +1,1092 @@
+# Python Quiz Bank
+
+# HOW TO ADD QUESTIONS (every week)
+#   1. Put each question under a topic heading that matches the notes:  ## 6. Decisions
+#      (use the same title as in the Understanding file so the "Revise" link works).
+#   2. A question starts with  Q:   and can have a ```python code block under it.
+#   3. Options start with  +  (the one correct answer)  or  -  (wrong answers). Use 2 to 5 options.
+#   4. Optional  Why:  line explains the answer; it is shown after answering.
+#   5. Lines starting with a single # are comments. The quiz page lists any question it could not read.
+#
+# Example:
+#   Q: What does `len([1, 2, 3])` return?
+#   - 2
+#   + 3
+#   - 4
+#   Why: len counts the items in the list.
+
+## 1. About Python
+
+Q: Who created Python?
+- Dennis Ritchie
++ Guido van Rossum
+- James Gosling
+- Bjarne Stroustrup
+Why: Guido van Rossum started Python in December 1989 at CWI in the Netherlands.
+
+Q: Where does the name "Python" come from?
+- The snake
++ The BBC show Monty Python's Flying Circus
+- An acronym for a programming concept
+- The city where it was first released
+Why: Guido van Rossum named it after the comedy show, not the snake.
+
+Q: Which language came before Python?
+- C
+- Java
++ ABC
+- Perl
+Why: Python grew out of the ABC language, which already had exception handling.
+
+Q: When was Python 3.0 released?
+- 1991
+- 2000
++ 2008
+- 2020
+Why: Python 3.0 came out on 3 December 2008 to fix fundamental flaws of the language.
+
+Q: What new things did Python 2.0 bring?
+- `lambda`, `map`, `filter` and `reduce`
++ List comprehensions and a garbage collection system
+- The `print()` function
+- Type declarations
+Why: `lambda`, `map`, `filter` and `reduce` already came in Python 1.0 (1994).
+
+Q: What does "dynamically typed" mean?
+- You must write the type of every variable
++ The type comes from the value, and it can change later
+- Python has no data types
+- Types are checked only by the compiler
+Why: Python needs no type declarations; `type()` shows the type of the current value.
+
+Q: What does "portable" mean in Python?
+- It runs on only one operating system
+- You must rewrite it for every computer
++ The same program runs on Windows, macOS and Linux
+- It runs without an interpreter
+Why: Programs work across platforms as long as they avoid system-specific features.
+
+Q: Which Python runs on the Java Virtual Machine (JVM)?
+- CPython
+- PyPy
++ Jython
+- IronPython
+Why: Jython compiles Python to Java bytecode; IronPython targets .NET.
+
+Q: Which Python is written in C and is the default one?
++ CPython
+- PyPy
+- MicroPython
+Why: CPython is the default and has the best compatibility with C extension packages.
+
+Q: Which Python uses a JIT compiler to run faster?
+- CPython
++ PyPy
+- Jython
+Why: PyPy's JIT can make long-running code several times faster than CPython.
+
+Q: Which Python is made for tiny devices (IoT)?
+- IronPython
++ MicroPython
+- Jython
+Why: MicroPython is a small implementation for tiny devices.
+
+## 2. How a program runs
+
+Q: How does Python run your code?
+- It only reads it line by line, with no compile step
+- It turns it into machine code before running
++ It compiles it to bytecode, then the PVM runs the bytecode
+- You must compile it yourself before every run
+Why: The compile step happens automatically behind the scenes.
+
+Q: What is bytecode?
+- Machine code for your CPU
++ A simple, low-level form of your code that works on any computer
+- A copy of your source code
+- A type of comment
+Why: Bytecode is not machine code, so a CPU cannot run it directly; the PVM does.
+
+Q: What does the PVM do?
+- Compiles C code
++ Runs the bytecode instructions one by one
+- Installs packages
+- Checks the spelling of variable names
+Why: The PVM is the runtime loop inside the interpreter that executes bytecode.
+
+Q: Where does Python save bytecode so it loads faster next time?
++ In a `__pycache__` folder as `.pyc` files
+- In `.class` files next to your code
+- In a `.exe` file
+- Nowhere; it compiles again every time
+Why: Python saves compiled bytecode in `__pycache__` so later imports start faster.
+
+Q: Is it safe to delete the `__pycache__` folder?
++ Yes, Python recreates it when needed
+- No, the program will stop working for good
+- Only if you also delete the `.py` files
+Why: It only holds a cache of compiled bytecode.
+
+Q: The `.pyc` file exists and your `.py` file has not changed. What does Python do next time?
+- Compiles the code again
++ Uses the `.pyc` and skips compiling
+- Deletes the `.pyc`
+- Reports an error
+Why: Python compares timestamps and only recompiles when the source has changed.
+
+Q: What if Python cannot save the `.pyc` file?
+- The program does not run
++ The program still runs; the bytecode stays in memory and is thrown away at exit
+- Python switches to machine code
+Why: Bytecode files only speed up startup; they are not required.
+
+Q: What is the correct order of steps?
+- PVM → bytecode → source
++ Source (`.py`) → bytecode (`.pyc`) → PVM
+- Bytecode → source → PVM
+- Source → machine code → CPU
+Why: Python compiles first, then the virtual machine executes.
+
+Q: What does a colon (`:`) at the end of a line mean?
+- The statement is a comment
++ An indented block of code follows
+- The line is repeated
+- The program should stop
+Why: `if`, `for`, `while` and `def` lines all end with `:` and open an indented block.
+
+Q: What happens if the indentation is wrong?
+- Python guesses what you meant
+- It runs everything and shows a warning
++ It gives an `IndentationError` and the program does not start
+- It skips the block
+Why: Indentation is part of the syntax, so the program cannot start until it is fixed.
+
+## 3. Variables, types and memory
+
+Q: What does this code print?
+```python
+x = 5
+x = "five"
+print(type(x))
+```
+- `<class 'int'>`
++ `<class 'str'>`
+- `<class 'float'>`
+- An error, because the type changed
+Why: A name can later refer to a value of another type, so `type(x)` shows `str`.
+
+Q: Which function gives the memory address of an object?
+- `type()`
++ `id()`
+- `len()`
+- `hash()`
+Why: `id()` shows the identity; `type()` shows the class.
+
+Q: What does this print?
+```python
+a = 10
+b = 10
+print(id(a) == id(b))
+```
++ True
+- False
+- An error
+Why: Python reuses small immutable integers, so both names refer to the same object.
+
+Q: What does this print?
+```python
+x = [10]
+y = [10]
+print(x == y, id(x) == id(y))
+```
+- `True True`
++ `True False`
+- `False True`
+- `False False`
+Why: The lists have equal contents but are two separate mutable objects.
+
+Q: Which function checks if a value is an `int` (better than `type()`)?
+- `len()`
++ `isinstance()`
+- `dir()`
+Why: `isinstance(x, int)` is flexible and is the usual way to validate types.
+
+Q: What does `getsizeof()` tell you?
+- How many items a list has
++ How much memory an object uses, in bytes
+- The length of a string
+Why: It comes from `sys`: `from sys import getsizeof`. The value can differ between systems.
+
+Q: Which function lists what an object can do (its methods)?
+- `help()`
++ `dir()`
+- `id()`
+- `type()`
+Why: `dir("Python")` shows string methods such as `upper()` and `split()`.
+
+Q: Which values can be used as dictionary keys?
+- Lists
+- Sets
++ Values that cannot change, such as ints, strings and tuples
+- Only dictionaries
+Why: `hash()` works only for immutable objects.
+
+Q: How does Python clean up memory it no longer needs?
+- You call `free()` yourself
++ The garbage collector removes objects that nothing uses
+- It never cleans up
+Why: Python manages memory automatically, so you never allocate or free it yourself.
+
+Q: What does this print?
+```python
+x = None
+print(x == False)
+```
+- True
++ False
+- None
+Why: `None` means "no value"; it is not the same as `False`, `0` or an empty string.
+
+Q: Which of these counts as True in an `if`?
+- `0`
+- `""`
+- `[]`
++ `"False"`
+Why: Any non-empty string is true, even the text "False".
+
+Q: What does this print?
+```python
+ba = bytearray([65, 66, 67])
+ba[0] = 97
+print(ba)
+```
+- `bytearray(b'ABC')`
++ `bytearray(b'aBC')`
+- A `TypeError`
+Why: A `bytearray` is mutable, so item assignment is allowed; 97 is the code for `a`.
+
+Q: What is the difference between `bytes` and `bytearray`?
+- `bytes` is mutable and `bytearray` is immutable
++ `bytes` is immutable and `bytearray` is mutable
+- Both are immutable
+- They are the same type
+Why: Use `bytearray` when you need to change data in place.
+
+## 4. Sequences and collections
+
+Q: What is an iterable?
+- A function that gives back a list
++ Something you can loop over, one item at a time
+- A variable that cannot change
+Why: Lists, tuples, sets, dictionaries and strings are all iterable.
+
+Q: Which type keeps its order and can be changed?
+- `tuple`
++ `list`
+- `str`
+Why: A list keeps order and can be changed in place.
+
+Q: What does this code do?
+```python
+location = (18.52, 73.85)
+location[0] = 50
+```
+- Changes the first value to 50
+- Adds 50 to the tuple
++ Gives a `TypeError`, because a tuple cannot be changed
+- Does nothing
+Why: Tuples cannot be changed after creation.
+
+Q: Which line gives an error?
+```python
+lst = [10, 20, 30]
+tpl = (10, 20, 30)
+lst[0] = 100
+tpl[0] = 100
+```
+- `lst[0] = 100`
++ `tpl[0] = 100`
+- Both lines
+- Neither line
+Why: Lists are mutable and tuples are not.
+
+Q: Which collection keeps only unique values?
+- `list`
+- `tuple`
++ `set`
+Why: A set holds only unique values.
+
+Q: What does this print?
+```python
+s = {10, 20, 30, 10, 20}
+print(len(s))
+```
+- 5
++ 3
+- 2
+Why: Duplicates are dropped, leaving 10, 20 and 30.
+
+Q: What is `{}`?
+- An empty set
++ An empty dictionary
+- An empty list
+- An empty tuple
+Why: An empty set is written `set()`.
+
+Q: What does this print?
+```python
+d = {1: "One", 1: "ONE", 2: "Two"}
+print(d)
+```
+- `{1: 'One', 1: 'ONE', 2: 'Two'}`
++ `{1: 'ONE', 2: 'Two'}`
+- A `KeyError`
+Why: Duplicate keys are not allowed; the later value replaces the earlier one.
+
+Q: Why can't a list be a dictionary key?
+- It uses too much memory
++ Keys must be unchangeable, and a list can change
+- Because dictionary values cannot change
+Why: A dictionary finds entries through each key's hash value.
+
+Q: How do you add a new key to a dictionary?
+- `student.append("City", "Pune")`
++ `student["City"] = "Pune"`
+- `student.add("City")`
+Why: Assigning to a new key adds it; assigning to an existing key updates it.
+
+Q: What do you get when you loop over a dictionary?
++ Its keys
+- Its values
+- Key-value pairs
+Why: Iterating over a dictionary goes through its keys.
+
+Q: Why does `name[0] = "P"` give an error?
+- Strings have no order
++ A string cannot be changed
+- The index is too big
+Why: To change text you build a new string instead.
+
+Q: What does this print?
+```python
+r = range(5)
+print(list(r))
+```
+- `range(0, 5)`
++ `[0, 1, 2, 3, 4]`
+- `[1, 2, 3, 4, 5]`
+Why: `range(5)` goes from 0 up to, but not including, 5.
+
+Q: What is the difference between `range(1, 10)` and `range(1, 10, 2)`?
+- There is no difference
++ The first goes 1 to 9; the second goes 1, 3, 5, 7, 9
+- The second includes 10
+Why: The third parameter is the step.
+
+Q: When should you use a tuple?
+- For a shopping cart that keeps changing
++ For fixed data, like coordinates or RGB colours
+- For a task list that keeps growing
+Why: Fixed data suits an immutable tuple.
+
+## 5. Input, output, arithmetic
+
+Q: What type does `input()` give back?
+- `int`
+- `float`
++ `str`
+Why: `input()` reads text, so convert it with `int()` or `float()` before doing arithmetic.
+
+Q: What does this print if the user types `7`?
+```python
+x = input("Enter number: ")
+print(type(x))
+```
+- `<class 'int'>`
++ `<class 'str'>`
+- `<class 'float'>`
+Why: The typed value is text until you convert it.
+
+Q: What is the output?
+```python
+print("10" + "20")
+print(10 + 20)
+```
+- `30` then `30`
++ `1020` then `30`
+- `1020` then `1020`
+Why: `+` joins strings but adds numbers.
+
+Q: The user types `3` and `4`. What does this print?
+```python
+a = input()
+b = input()
+print(a + b)
+```
+- 7
++ 34
+- An error
+Why: Both values are strings, so `+` joins them.
+
+Q: Which line correctly reads a whole number?
+- `n = input()`
++ `n = int(input())`
+- `n = str(input())`
+Why: `int()` converts the text to an integer.
+
+Q: What does `7 / 2` give?
+- 3
++ 3.5
+- 4
+Why: `/` always returns a float; `//` gives the floor, 3.
+
+Q: What does `7 % 2` give?
+- 3
+- 3.5
++ 1
+Why: `%` is the remainder, which is how you check even or odd.
+
+Q: What does `2 ** 3` give?
+- 6
++ 8
+- 9
+Why: `**` is the power operator.
+
+Q: What error does `int("abc")` give?
+- `TypeError`
++ `ValueError`
+- `NameError`
+Why: The right type of value, but its content cannot be converted.
+
+Q: What does this print for name `Asha` and age `20`?
+```python
+name = input()
+age = int(input())
+print("Hello", name + ", you will turn", age + 1, "next year.")
+```
+- `Hello Asha, you will turn 20 next year.`
++ `Hello Asha, you will turn 21 next year.`
+- A `TypeError`
+Why: `age` was converted to an int, so `age + 1` is 21.
+
+## 6. Decisions
+
+Q: What does this print?
+```python
+num = 5
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+```
+- Even
++ Odd
+- Nothing
+Why: 5 leaves remainder 1, so the `else` block runs.
+
+Q: How many blocks run in an `if`-`elif`-`else`?
+- Every block with a true condition
++ Only the first block whose condition is true
+- Only the `else` block
+Why: Conditions are checked top-down and the first true one wins.
+
+Q: What does this print?
+```python
+score = 82
+if score >= 90:
+    print("A")
+elif score >= 75:
+    print("B")
+elif score >= 60:
+    print("C")
+else:
+    print("Fail")
+```
+- A
++ B
+- C
+- Fail
+Why: 82 is not at least 90, but it is at least 75, so `B` prints and the ladder stops.
+
+Q: Which symbol checks if two values are equal?
+- `=`
++ `==`
+- `=>`
+Why: A single `=` assigns a value.
+
+Q: What does `x > 5 and x < 10` mean?
+- x is more than 5 or less than 10
++ x is more than 5 and also less than 10
+- x equals 5 or 10
+Why: `and` needs both conditions to be true.
+
+Q: Which condition is true when `x` is below 0 or above 100?
+- `x < 0 and x > 100`
++ `x < 0 or x > 100`
+- `not x`
+Why: `or` needs only one side to be true; no number is both below 0 and above 100.
+
+Q: What does `not (x == 5)` do?
+- Checks that x is 5
++ Flips the result, so it is true when x is not 5
+- Assigns 5 to x
+Why: `not` flips True and False.
+
+Q: What does this print?
+```python
+x = 20
+if x > 10:
+    if x < 30:
+        print("between")
+    else:
+        print("high")
+```
++ between
+- high
+- Nothing
+Why: Both nested conditions are true, so `between` prints.
+
+Q: Which values should you test for a rule like `>= 75`?
+- 100
++ 74 and 75
+- 0
+Why: Test the values on each side of every boundary.
+
+## 7. Loops
+
+Q: When should you use `for` instead of `while`?
++ When you know the items or the number of rounds
+- When you want it to run forever
+- When there is no condition
+Why: A `while` loop is for repetition that depends on a changing condition.
+
+Q: What does this print?
+```python
+for i in range(1, 6):
+    print(i, end=" ")
+```
+- `0 1 2 3 4 5`
+- `1 2 3 4`
++ `1 2 3 4 5`
+- `1 2 3 4 5 6`
+Why: `range(1, 6)` includes 1 and stops before 6.
+
+Q: What does `range(10, 0, -2)` give?
+- 10 9 8 7 6 5 4 3 2 1
++ 10 8 6 4 2
+- 10 8 6 4 2 0
+Why: The negative step counts down and `stop` (0) is excluded.
+
+Q: What does `break` do?
+- Skips the current iteration
++ Leaves the loop immediately
+- Ends the program
+Why: `continue` is the one that skips to the next iteration.
+
+Q: What does this print?
+```python
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i, end=" ")
+```
+- `1 2`
++ `1 2 4 5`
+- `3`
+Why: `continue` skips only the round where `i` is 3.
+
+Q: What does this print?
+```python
+for i in range(1, 10):
+    if i == 5:
+        break
+    print(i, end=" ")
+```
+- `1 2 3 4 5`
++ `1 2 3 4`
+- `5 6 7 8 9`
+Why: The loop stops the moment `i` equals 5, before printing it.
+
+Q: What is wrong with this loop?
+```python
+i = 1
+while i <= 5:
+    print(i)
+```
+- Nothing
++ `i` never changes, so the loop never stops
+- `print` is not allowed in a loop
+Why: A `while` loop must change something that eventually makes the condition false.
+
+Q: What does this print?
+```python
+total = 0
+for i in range(1, 5):
+    total += i
+print(total)
+```
+- 15
++ 10
+- 4
+Why: 1 + 2 + 3 + 4 = 10, because `range(1, 5)` stops before 5.
+
+Q: How many lines does this print?
+```python
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i * j)
+```
+- 3
++ 9
+- 6
+Why: The inner loop runs 3 times for each of the 3 outer iterations.
+
+Q: What is the default `step` of `range()`?
+- 0
++ 1
+- 2
+Why: `range(start, stop, step)` uses 0 for start and 1 for step when they are left out.
+
+## 8. Functions
+
+Q: Why do we use functions?
++ Reusability, modularity, readability and less repeated code
+- To make programs run slower
+- Because Python requires them
+Why: Write once, use many times.
+
+Q: What does `def` do?
+- Runs the function immediately
++ Defines a function that runs only when it is called
+- Deletes a function
+Why: Defining and calling are two separate steps.
+
+Q: What does this print?
+```python
+def Add(a, b):
+    return a + b
+
+print(Add(10, 20))
+```
+- `Add`
++ 30
+- `None`
+Why: `return` sends the sum back to the caller.
+
+Q: In `def Add(a, b)` called as `Add(10, 20)`, what are `10` and `20`?
+- Parameters
++ Arguments
+- Return values
+Why: Parameters are in the definition; arguments are the values passed in the call.
+
+Q: What does a function give back if it has no `return`?
+- 0
+- An empty string
++ `None`
+Why: Python returns `None` by default.
+
+Q: What is the difference between `print()` and `return`?
++ `print()` shows a value; `return` sends it back to the caller
+- They are the same
+- `return` shows the value on screen
+Why: A printed value cannot be reused by the caller; a returned one can.
+
+Q: What does this print?
+```python
+def fun():
+    x = 10
+    print(x)
+
+fun()
+print(x)
+```
+- 10 then 10
++ 10, then a `NameError`
+- A `NameError` before anything prints
+Why: `x` is local to `fun`, so it does not exist outside it.
+
+Q: What does this print?
+```python
+x = 100
+
+def Fun():
+    global x
+    x = x + 1
+
+Fun()
+print(x)
+```
+- 100
++ 101
+- An error
+Why: `global x` lets the function change the module-level name.
+
+Q: How can a function give back more than one value?
+- It cannot
++ With `return a, b`; Python packs them into a tuple
+- Only as a list
+Why: `return a, b` packs the values into a tuple.
+
+Q: What does this print?
+```python
+def calc(a, b):
+    return a + b, a - b
+
+total, diff = calc(10, 4)
+print(total, diff)
+```
++ `14 6`
+- `(14, 6)`
+- `10 4`
+Why: The returned tuple is unpacked into `total` and `diff`.
+
+Q: What happens if you call `Add(1)` when `Add(a, b)` needs two values?
+- It returns 1
++ It gives a `TypeError` because a value is missing
+- It uses 0 for `b`
+Why: The number of arguments must match the parameters unless defaults are provided.
+
+Q: What does `pass` do?
+- It skips the function call
++ It holds the place of code you will write later
+- It stops the program
+Why: A function body cannot be empty, so `pass` fills it.
+
+Q: What happens here?
+```python
+def Demo():
+print("Inside Demo")
+```
+- It prints `Inside Demo`
++ It raises an `IndentationError`
+- It prints nothing
+Why: The body of a function must be indented.
+
+Q: Why should you avoid too many global variables?
+- They are slower
++ Any function can change them, so big programs get confusing
+- Python does not allow them
+Why: Prefer parameters and return values.
+
+## 9. Arguments
+
+Q: How many main types of function arguments are there?
+- Two
+- Three
++ Four
+Why: Required (positional), keyword, default and variable-length.
+
+Q: How does Python match positional arguments to parameters?
++ By their order
+- By their names
+- By their types
+Why: Position matters; swapping positional values gives a logical error.
+
+Q: Which call uses keyword arguments?
+- `Batches("PPA", 27000)`
++ `Batches(fees=27000, name="PPA")`
+- `Batches(*"PPA")`
+Why: Keyword arguments are matched by name, so order does not matter.
+
+Q: What does this print?
+```python
+def Batches(name, fees=25000):
+    print(name, fees)
+
+Batches("React")
+```
+- `React`
++ `React 25000`
+- A `TypeError`
+Why: `fees` was not passed, so its default is used.
+
+Q: Which function definition is correct?
+- `def f(a=1, b)`
++ `def f(b, a=1)`
+- `def f(a=1, b=)`
+Why: Parameters with defaults must come after the required ones.
+
+Q: What does `*args` store the values in?
+- A list
+- A dictionary
++ A tuple
+Why: All values passed to `*no` arrive as a tuple.
+
+Q: What does this print?
+```python
+def Add(*no):
+    ans = 0
+    for i in no:
+        ans = ans + i
+    return ans
+
+print(Add(10, 20, 30))
+```
+- 10
++ 60
+- `(10, 20, 30)`
+Why: It adds every value passed in.
+
+Q: When is `*args` useful?
+- When every argument needs a default
+- When arguments must be passed by name
++ When you do not know how many values will come, like adding any count of numbers
+Why: Use it for flexible input handling.
+
+Q: When is a default value created?
+- Every time the function is called
++ Once, when the function is defined
+- Never
+Why: A default is created once and reused.
+
+## 10. Lambda, map, filter, reduce
+
+Q: What is a lambda function?
+- A function that must have a name
++ A small function without a name, with one expression
+- A function you can call only once
+Why: Syntax: `lambda arguments: expression`.
+
+Q: What does this print?
+```python
+square = lambda x: x * x
+print(square(5))
+```
+- 10
++ 25
+- `<function>`
+Why: The expression's result is returned automatically.
+
+Q: What is the difference between a lambda and a `def` function?
+- A lambda can have many statements
++ A lambda has only one expression; a `def` function can have many statements
+- There is no difference
+Why: Use `def` for anything complex.
+
+Q: What does `filter()` give back?
+- A list of True and False values
++ The items for which the function says True
+- A single value
+Why: Wrap it in `list()` to see the result.
+
+Q: What does this print?
+```python
+nums = [1, 2, 3, 4, 5, 6]
+print(list(filter(lambda x: x % 2 == 0, nums)))
+```
+- `[1, 3, 5]`
++ `[2, 4, 6]`
+- `[True, False, True]`
+Why: `filter` keeps only the even numbers.
+
+Q: What does this print?
+```python
+nums = [1, 2, 3, 4]
+print(list(map(lambda x: x + 1, nums)))
+```
+- `[1, 2, 3, 4]`
++ `[2, 3, 4, 5]`
+- `10`
+Why: `map` applies the lambda to every item.
+
+Q: What does `reduce()` give back?
+- An iterator
+- A list
++ One single value
+Why: It combines the items cumulatively into one result.
+
+Q: What do you need before using `reduce()`?
+- Nothing, it is built in
++ `from functools import reduce`
+- `import map`
+Why: `filter()` and `map()` are built in; `reduce()` lives in `functools`.
+
+Q: What does this print?
+```python
+from functools import reduce
+print(reduce(lambda x, y: x + y, [1, 2, 3, 4]))
+```
+- `[1, 2, 3, 4]`
++ 10
+- 24
+Why: `((1+2)+3)+4` is 10. Using `*` would give 24.
+
+Q: Which lambda gives the larger of two numbers?
+- `lambda a, b: a + b`
++ `lambda a, b: a if a > b else b`
+- `lambda a: a`
+Why: A lambda can hold a conditional expression, but still only one expression.
+
+## 11. Modules and entry point
+
+Q: What is a module in Python?
+- A function that returns a value
++ A `.py` file containing code you can reuse
+- A type of loop
+Why: Any `.py` file can be imported as a module.
+
+Q: Which is a built-in module?
++ `math`
+- `numpy`
+- `Marvellous`
+Why: `numpy` is third-party and `Marvellous` is user-defined.
+
+Q: How do you install a third-party module such as `numpy`?
+- `import numpy` is enough on its own
++ `pip install numpy`, then `import numpy`
+- Copy it from `math`
+Why: Third-party packages come from outside Python and are installed with `pip`.
+
+Q: Which line imports only the `Display` function from `Marvellous`?
+- `import Marvellous`
++ `from Marvellous import Display`
+- `import Display from Marvellous`
+Why: `from module import name` imports one object.
+
+Q: Why avoid `from module import *`?
+- It is a syntax error
++ You cannot tell where names come from, and it can replace your own names
+- It makes the program slower to start
+Why: Explicit imports keep code readable.
+
+Q: What does `import numpy as np` do?
++ Imports numpy under the shorter name `np`
+- Installs numpy
+- Renames the file
+Why: The alias makes later code shorter.
+
+Q: What is `__name__` when you run the file directly?
+- The file name
++ `"__main__"`
+- `None`
+Why: Python assigns `"__main__"` to the file you run.
+
+Q: What is `__name__` when the file is imported?
++ The module's file name, without `.py`
+- `"__main__"`
+- An empty string
+Why: That difference is what the `__main__` guard tests.
+
+Q: What does `if __name__ == "__main__":` do?
+- Runs the block every time
++ Runs the block only when you run the file directly, not when it is imported
+- Imports the module
+Why: It lets a file offer functions without running its program on import.
+
+Q: A module has `print("hello")` at the top. What happens when you import it?
+- Nothing
++ `hello` prints once, because top-level code runs on import
+- An error is raised
+Why: Keep real work inside functions or behind the `__main__` guard.
+
+Q: What does Python do when it runs `import module_name`?
+- It copies the file into your program
++ It finds the module, runs its code once and remembers it
+- It only checks that the file exists
+Why: Later imports of the same module reuse the cached module.
+
+## 12. Multitasking and concurrency
+
+Q: What is a process?
+- A set of instructions that is not running
++ A program that is running, with its own memory
+- A kind of thread
+Why: A program becomes a process when it runs.
+
+Q: Which function gives the current process ID?
+- `threading.get_ident()`
++ `os.getpid()`
+- `multiprocessing.cpu_count()`
+Why: `threading.get_ident()` returns a thread ID, and `cpu_count()` returns the number of cores.
+
+Q: What is a thread?
+- A separate program
++ A small part of a process that runs code
+- A kind of file
+Why: One process can have many threads.
+
+Q: What do the threads of one process share?
++ The same memory (code and data)
+- Nothing
+- Their own separate memory
+Why: Each thread has its own stack but shares the rest of the process's memory.
+
+Q: Which module is used to run multiple processes?
+- `threading`
++ `multiprocessing`
+- `os`
+Why: `threading` is thread-based.
+
+Q: Which statement is correct?
+- Processes are light; threads are heavy
++ Threads are light and share memory; processes are heavy
+- Both cost the same
+Why: Processes have separate memory, so switching and communication cost more.
+
+Q: What does `join()` do on a thread or process?
+- Starts it
++ Waits for it to finish
+- Stops it
+Why: `start()` begins it; `join()` waits.
+
+Q: What is multicore programming in Python?
+- Running one thread on one core
++ Using many CPU cores at the same time, with `multiprocessing`
+- Running more imports
+Why: `multiprocessing.Pool` spreads work across worker processes.
+
+Q: Why put process code under `if __name__ == "__main__":`?
+- It runs faster
++ Child processes may load the file again, and the guard stops them from starting more processes
+- Python does not allow it otherwise
+Why: Without the guard the file can launch processes recursively.
+
+Q: When is `multiprocessing.Pool().map(fun, data)` useful?
+- To wait for one file to download
++ To do a heavy calculation on many items at the same time
+- To print one line
+Why: A pool distributes the items over worker processes.
+
+## 13. Debugging
+
+Q: Which error do you get from `"5" + 3`?
+- `ValueError`
++ `TypeError`
+- `NameError`
+Why: The operand types do not support `+` together.
+
+Q: Which error comes from `int("abc")`?
+- `TypeError`
++ `ValueError`
+- `IndentationError`
+Why: The text cannot be converted to an integer.
+
+Q: What causes an `IndexError`?
+- A misspelt name
++ Using an index that is not in the list
+- A missing colon
+Why: A list of 3 items only has indexes 0, 1 and 2.
+
+Q: Which error means a name does not exist?
++ `NameError`
+- `ValueError`
+- `KeyError`
+Why: It usually means a typo or a variable used outside its scope.
+
+Q: Which way should you read a traceback?
+- From the top
++ From the bottom, where the error is shown
+- Randomly
+Why: The last line names the error; the lines above show how the program got there.
+
+Q: Which command checks a file for syntax errors without running it?
++ `python -m py_compile file.py`
+- `python --run file.py`
+- `pip check file.py`
+Why: `py_compile` compiles the file and reports syntax errors.
+
+Q: A loop runs one time too few. What is the likely reason?
+- A missing import
++ An off-by-one mistake: `range` stops before `stop`
+- An indentation rule
+Why: `range(1, 5)` stops at 4.

@@ -1,0 +1,592 @@
+# Python Practicals: Overall Understanding
+
+Notes built from the tuition notes and assignments in the `Documents` folder (Marvellous Infosystems), plus the `kb_python` practicals. To revise, predict each output, run it, then change one input and run it again.
+
+Python is open source, readable and cross-platform. It supports procedural, object-oriented and functional styles; most of these exercises are procedural, with a functional taste from `lambda`, `map`, `filter` and `reduce`.
+
+## 1. About Python
+
+- Created by **Guido van Rossum** at CWI in the Netherlands. Work started in December 1989 and the first public code (0.9.0) came out in February 1991. It grew out of the ABC language.
+- The name comes from the BBC show *Monty Python's Flying Circus*, not the snake.
+- Python 1.0 (1994) brought `lambda`, `map`, `filter` and `reduce`. Python 2.0 added list comprehensions and garbage collection. Python 3.0 arrived on 3 December 2008 and is the modern standard; Python 2 support ended on 1 January 2020.
+
+| Feature | Meaning |
+| --- | --- |
+| Simple and easy to learn | Reads almost like English, so you focus on the problem |
+| Free and open source | Anyone can read, change and share it |
+| High-level | No manual memory management; garbage collection is automatic |
+| Portable | The same program runs on Windows, macOS and Linux |
+| Interpreted | You run source directly; no separate compile-and-link step |
+| Dynamically typed | No type declarations; a name can refer to any type |
+| Object-oriented and procedural | You can organise code as functions or as classes and objects |
+| Extensible and embeddable | Fast parts can be written in C/C++, and Python can be embedded in C/C++ programs |
+| Extensive libraries | A huge standard library, plus NumPy, Pandas, scikit-learn and more from PyPI |
+
+### Implementations
+
+Python is a language specification that can be implemented in several ways.
+
+| Implementation | Written for | Why use it |
+| --- | --- | --- |
+| CPython | C (the reference implementation) | Default; best compatibility with packages and C extensions |
+| PyPy | A JIT compiler | Faster execution for long-running code |
+| Jython | The Java Virtual Machine | Use Java classes like Python modules |
+| IronPython | The .NET framework | Use .NET libraries from Python |
+| MicroPython | Microcontrollers | IoT and small devices |
+
+## 2. How a program runs
+
+- Statements run top to bottom unless a condition, loop, function call or import changes the flow.
+- Python is both compiled and interpreted. CPython first **compiles** source to **bytecode**, a low-level platform-independent form. The **Python Virtual Machine (PVM)** then runs the bytecode one instruction at a time. Bytecode is not machine code, so the CPU cannot run it directly.
+- The PVM is not a separate program. It is the runtime loop inside the Python interpreter.
+- Bytecode is saved as `.pyc` files in `__pycache__`. On the next run Python loads the `.pyc` if the source timestamp has not changed, and skips compiling. Deleting the folder is safe; it is recreated.
+- If Python cannot write the `.pyc` file, the program still runs; the bytecode just lives in memory.
+- Indentation defines blocks. A line ending in `:` opens one. Use four spaces and never mix tabs with spaces.
+- `SyntaxError` and `IndentationError` stop the program before it starts. Fix the reported line and its block first.
+- `#` starts a comment.
+
+The path of a script: `.py` source → compiler → bytecode (`.pyc`) → PVM → output.
+
+## 3. Variables, types and memory
+
+A name refers to a value. Python is dynamically typed: no declaration, and a name can later refer to another type. In C or Java the type is fixed at declaration.
+
+```python
+age = 37
+marks = 93.79
+name = "Kishor"
+is_student = True
+
+print(type(age))         # <class 'int'>
+print(type(marks))       # <class 'float'>
+print(type(name))        # <class 'str'>
+print(type(is_student))  # <class 'bool'>
+
+age = "thirty seven"     # allowed: the name now refers to a str
+```
+
+Everything is an object, and variables store **references**, not raw values. These built-in functions let you inspect objects:
+
+| Function | What it tells you |
+| --- | --- |
+| `type(x)` | The class of the object |
+| `id(x)` | Identity (memory address in CPython) for the current run; never store it |
+| `isinstance(x, int)` | Whether `x` is of that type; safer than comparing `type()` |
+| `len(x)` | Number of items in a sequence or collection |
+| `getsizeof(x)` | Memory in bytes (`from sys import getsizeof`); varies by system |
+| `dir(x)` | The attributes and methods the object supports |
+| `help(x)` | Official documentation for an object |
+| `hash(x)` | Hash value; only immutable objects can be hashed |
+
+```python
+a = 10
+b = 10
+print(id(a) == id(b))   # True: small immutable ints are shared
+
+x = [10]
+y = [10]
+print(id(x) == id(y))   # False: each list is a separate object
+print(x == y)           # True: same contents
+```
+
+Memory is managed for you: Python allocates objects and its garbage collector frees them when nothing refers to them any more.
+
+### Other basic types
+
+- **`bool`** is `True` or `False`. These values count as false: `False`, `None`, `0`, `0.0`, `""`, `[]`, `()`, `{}` and `set()`.
+- **`None`** means "no value". It is not `0`, `False` or an empty string: `None == False` is `False`.
+- **`bytes`** is an immutable sequence of numbers 0-255; **`bytearray`** is the mutable version.
+
+```python
+b = bytes([65, 66, 67])
+print(b)             # b'ABC'
+
+ba = bytearray([65, 66, 67])
+ba[0] = 97
+print(ba)            # bytearray(b'aBC')
+```
+
+## 4. Sequences and collections
+
+An **iterable** is anything you can loop over with `for`. A **sequence** is an ordered collection where each item has an index. Python's main collection types:
+
+| Type | Example | Ordered | Mutable | Duplicates | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `list` | `[10, 20, 30]` | Yes | Yes | Allowed | Grows and shrinks; mixed types allowed |
+| `tuple` | `(10, 20, 30)` | Yes | No | Allowed | Fixed data such as coordinates or RGB values |
+| `set` | `{10, 20, 30}` | No | Yes | Not allowed | No indexing; good for unique values and membership |
+| `dict` | `{"name": "Amit"}` | Yes (3.7+) | Yes | Keys unique | Key-to-value pairs; looped by keys by default |
+| `str` | `"Pune"` | Yes | No | Allowed | Characters only; indexable and immutable |
+| `range` | `range(5)` | Yes | No | n/a | Lazy sequence of integers, used in loops |
+
+A one-item tuple needs a comma: `(10,)`. An empty set is `set()`, because `{}` is an empty dict.
+
+```python
+students = ["Amit", "Rahul", "Sneha"]
+print(students[0])            # Amit
+students[1] = "Rohit"         # update
+students.append("Neha")       # add at the end
+students.insert(1, "Pooja")   # add at a position
+students.remove("Amit")       # delete by value
+print(students)               # ['Pooja', 'Rohit', 'Sneha', 'Neha']
+```
+
+```python
+location = (18.52, 73.85)
+print(location[0])            # 18.52
+# location[0] = 50            # TypeError: tuples are immutable
+```
+
+```python
+cities = {"Pune", "Mumbai", "Satara", "Pune"}
+print(len(cities))            # 3: the duplicate is dropped
+cities.add("Nashik")
+cities.remove("Mumbai")
+```
+
+```python
+student = {"Name": "Amit", "Age": 22, "Marks": 89}
+print(student["Name"])        # Amit
+student["Age"] = 25           # update
+student["City"] = "Pune"      # add
+del student["Marks"]          # delete
+```
+
+- Tuples are lighter and a little faster than lists because they cannot change. Prefer a tuple for fixed data and a list when the data will change.
+- Strings are immutable: `name[0] = "P"` raises `TypeError`. Building `s + "3"` creates a new string with a new `id`.
+- Dictionary keys must be immutable (hashable), so a list cannot be a key. Duplicate keys are not allowed: in `{1: "One", 1: "ONE"}` the last value wins.
+- `range(5)` is not a list; `list(range(5))` is `[0, 1, 2, 3, 4]`. It stores only start, stop and step, so it uses little memory.
+
+## 5. Input, output, arithmetic
+
+`input()` always returns a string, because it reads text typed by the user. Convert before calculating:
+
+```python
+first = int(input("First number: "))
+second = int(input("Second number: "))
+print("Sum:", first + second)
+```
+
+Without conversion `"10" + "20"` gives `"1020"`, while `10 + 20` gives `30`. Use `int()` for whole numbers and `float()` for decimals. Text that cannot convert raises `ValueError`; report it clearly and ask again.
+
+```python
+name = input("Name: ")
+age = int(input("Age: "))
+print("Hello", name + ", you will turn", age + 1, "next year.")
+```
+
+- `+` `-` `*` add, subtract, multiply
+- `/` divide (always a `float`), `//` floor divide
+- `%` remainder (even/odd checks), `**` power
+
+## 6. Decisions
+
+Selection runs a block only when a condition is true. The forms are `if`, `if`-`else`, the `if`-`elif`-`else` ladder, nested `if`, and logical operators. Each header needs a colon and an indented body.
+
+```python
+age = 18
+if age >= 18:
+    print("You are eligible to vote.")
+```
+
+```python
+num = 5
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+```
+
+An `if`-`else` runs one block, never both. In an `if`-`elif`-`else` ladder the checks go top-down and the first true condition wins, so only one block runs.
+
+```python
+score = 82
+if score >= 90:
+    print("Grade A")
+elif score >= 75:
+    print("Grade B")
+elif score >= 60:
+    print("Grade C")
+else:
+    print("Fail")
+```
+
+An `if` inside another `if` is a nested decision; keep the indentation tidy.
+
+```python
+x = 20
+if x > 10:
+    if x < 30:
+        print("x is between 10 and 30")
+    else:
+        print("x is greater than or equal to 30")
+```
+
+| Operator | Meaning | Example |
+| --- | --- | --- |
+| `and` | Both conditions must be true | `x > 5 and x < 10` |
+| `or` | At least one is true | `x < 0 or x > 100` |
+| `not` | Reverses the condition | `not (x == 5)` |
+
+- Compare with `==`, `!=`, `<`, `<=`, `>`, `>=`. A single `=` assigns.
+- For ranges such as grades, test the boundaries (74/75, 59/60) and decide how to handle invalid values.
+
+## 7. Loops
+
+A loop repeats a block, which automates repetitive work. Use `for` to go through a known sequence and `while` when repetition depends on a changing condition.
+
+```python
+for i in range(1, 6):
+    print(i)             # 1 2 3 4 5
+```
+
+```python
+batches = ["PPA", "LB", "Python"]
+for name in batches:
+    print("Batch name is", name)
+```
+
+```python
+i = 1
+while i <= 5:
+    print(i)
+    i += 1
+```
+
+A `while` loop must change something that eventually makes its condition false.
+
+### range(start, stop, step)
+
+`start` is included (default 0), `stop` is excluded, and `step` defaults to 1.
+
+| Call | Values |
+| --- | --- |
+| `range(5)` | 0 1 2 3 4 |
+| `range(2, 6)` | 2 3 4 5 |
+| `range(1, 10, 2)` | 1 3 5 7 9 |
+| `range(10, 0, -2)` | 10 8 6 4 2 |
+
+A step of zero is invalid. A negative step counts down.
+
+### break, continue and nested loops
+
+```python
+for i in range(1, 10):
+    if i == 5:
+        break            # leave the loop immediately
+    print(i)             # 1 2 3 4
+
+for i in range(1, 6):
+    if i == 3:
+        continue         # skip this round only
+    print(i)             # 1 2 4 5
+
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, "*", j, "=", i * j)
+```
+
+### Common loop patterns
+
+```python
+total = 0
+for i in range(1, 11):
+    total += i
+print("Sum:", total)     # 55
+
+numbers = [1, 4, 6, 9, 12, 15]
+count = 0
+for num in numbers:
+    if num % 2 == 0:
+        count += 1
+print("Even numbers:", count)   # 3
+```
+
+Set an accumulator (`total`, `count`) before the loop and update it inside. Iterate over values when you do not need the index.
+
+## 8. Functions
+
+A function is a named block of code that does one task. Use functions for reusability, modularity, readability and to avoid repeating code. Built-in functions include `print()`, `len()`, `type()` and `input()`; user-defined functions are created with `def`.
+
+```python
+def Add(a, b):           # a and b are parameters
+    return a + b
+
+result = Add(10, 20)     # 10 and 20 are arguments
+print(result)            # 30
+```
+
+- `def` starts the definition. The function only runs when it is **called**.
+- The colon `:` ends the header and starts a block. The body must be indented, otherwise Python raises `IndentationError`.
+- A **parameter** is the name in the definition; an **argument** is the value passed in the call.
+- `return` sends a value back and ends the call. With no `return`, the function returns `None`. `print` only displays a value.
+- `return a, b` returns several values as a tuple: `total, diff = calculate(x, y)`.
+- `pass` is a placeholder for a body you will write later; a function cannot be completely empty.
+- Passing the wrong number of arguments raises `TypeError`.
+
+### Local and global variables
+
+```python
+x = 100                  # global
+
+def Fun():
+    global x             # needed to assign the global name
+    x = x + 1
+
+Fun()
+print(x)                 # 101
+```
+
+A variable created inside a function is local and does not exist outside it: printing it after the call gives `NameError`. Reading a global works anywhere; assigning needs `global`. Overusing globals makes large programs hard to follow and test, so prefer parameters and return values.
+
+### Six shapes of function
+
+```python
+def Marvellous1():                 # takes nothing, returns nothing
+    print("Inside Marvellous1")
+
+def Marvellous2(value):            # takes a value, returns nothing
+    print("Accepted value is", value)
+
+def Marvellous3(value):            # takes a value, returns a value
+    return value + 1
+
+def Marvellous4(value1, value2):   # returns two values as a tuple
+    return value1 + value2, value1 - value2
+
+def Marvellous5():                 # calls another function
+    Marvellous1()
+
+def Marvellous6():                 # contains a nested function
+    def InnerFun():
+        print("Inside InnerFun")
+    InnerFun()
+
+Marvellous1()
+Marvellous2(11)
+print(Marvellous3(11))             # 12
+add, sub = Marvellous4(10, 4)
+print(add, sub)                    # 14 6
+Marvellous5()
+Marvellous6()
+```
+
+Nested functions help with encapsulation. Functions are values, so one function can return another.
+
+## 9. Arguments
+
+Python has four ways to pass arguments.
+
+| Kind | Syntax | Rule |
+| --- | --- | --- |
+| Required (positional) | `def f(name, fees)` | Right number, right order; matched by position |
+| Keyword | `f(fees=27000, name="PPA")` | Matched by name, so order does not matter |
+| Default | `def f(name, fees=25000)` | The default is used when the argument is left out |
+| Variable length | `def f(*args)` | Any number of positional values, collected as a tuple |
+
+```python
+def Batches(name, fees=25000):
+    print("Batch name is", name)
+    print("Fees are", fees)
+
+Batches("React", 28000)       # positional
+Batches("React")              # fees uses its default, 25000
+Batches(name="LB")            # keyword
+Batches(fees=27000, name="PPA")
+```
+
+```python
+def Add(*no):
+    ans = 0
+    for i in no:
+        ans = ans + i
+    return ans
+
+print(Add(10, 20, 30))          # 60
+print(Add(10, 20, 30, 40, 50))  # 150
+```
+
+- Swapping positional arguments gives a logical error, not a Python error.
+- Parameters with defaults must come after required ones: `def area(radius, pi=3.14)`.
+- After a keyword argument, no positional argument may follow.
+- A default value is evaluated once, when the function is defined.
+
+## 10. Lambda, map, filter, reduce
+
+A **lambda** is a small anonymous function: any number of arguments but a single expression, and the result is returned automatically.
+
+```python
+square = lambda x: x * x
+print(square(5))                    # 25
+
+add = lambda a, b: a + b
+print(add(10, 20))                  # 30
+```
+
+| `def` function | `lambda` function |
+| --- | --- |
+| Uses `def` and usually has a name | Uses `lambda` and is usually anonymous |
+| Can hold many statements | Only one expression |
+| Better for complex logic | Suited to small, short jobs |
+
+Lambdas shine as the function argument of three higher-order functions:
+
+| Function | Purpose | Returns | Import needed |
+| --- | --- | --- | --- |
+| `filter(f, items)` | Keep items for which `f` returns true | Iterator of kept items | No |
+| `map(f, items)` | Apply `f` to every item | Iterator of results | No |
+| `reduce(f, items)` | Combine all items into one value | A single result | Yes: `functools` |
+
+```python
+from functools import reduce
+
+nums = [1, 2, 3, 4, 5, 6]
+
+evens = list(filter(lambda x: x % 2 == 0, nums))
+print(evens)                              # [2, 4, 6]
+
+plus_one = list(map(lambda x: x + 1, nums))
+print(plus_one)                           # [2, 3, 4, 5, 6, 7]
+
+total = reduce(lambda x, y: x + y, nums)
+print(total)                              # 21
+```
+
+`filter` and `map` return iterators, so wrap them in `list()` to see the values. `reduce` works cumulatively: for `[1, 2, 3, 4]` it computes `((1+2)+3)+4 = 10`. You can pass a normal `def` function instead of a lambda.
+
+## 11. Modules and entry point
+
+A module is simply a `.py` file of variables, functions and classes you can reuse. Modules give reusability, organisation, less duplication and easier maintenance.
+
+| Type | Description | Example |
+| --- | --- | --- |
+| Built-in | Ships with Python | `math`, `os`, `sys` |
+| User-defined | A `.py` file you write | `Marvellous.py` |
+| Third-party | Installed with `pip` | `numpy`, `pandas`, `flask` |
+
+Create `Marvellous.py`:
+
+```python
+def Display():
+    print("Jai Ganesh..")
+
+PI = 3.14159
+```
+
+Use it from another file in the same folder:
+
+```python
+import Marvellous
+
+Marvellous.Display()
+print("Value of PI:", Marvellous.PI)
+```
+
+| Syntax | Effect |
+| --- | --- |
+| `import module_name` | Imports the whole module |
+| `from module_name import x` | Imports one function or value |
+| `import module_name as alias` | Imports with a shorter name |
+| `from module_name import *` | Imports everything; not recommended |
+
+Avoid `import *`: it hides where names come from and can overwrite your own. When you import, Python finds the module, runs its top-level statements once, and caches the result, so top-level `print` or `input` runs on import.
+
+### `__name__` and `__main__`
+
+Every module has a special variable `__name__`. Python sets it to `"__main__"` when the file is run directly, and to the module's file name (without `.py`) when it is imported.
+
+```python
+def Display():
+    print("Welcome from Marvellous Infosystems!")
+
+print("This line always runs.")
+print("Value of __name__ is:", __name__)
+
+if __name__ == "__main__":
+    print("This code runs only when run directly.")
+    Display()
+```
+
+Run directly, all four lines print. Imported, only the first two print and `Display()` is not called. The guard lets a file offer functions without running its program on import. Put the real work in `main()` behind the guard.
+
+## 12. Multitasking and concurrency
+
+- A **program** is a set of static instructions. A **process** is a program in execution with its own memory, identified by a **PID** (`os.getpid()`).
+- A **thread** is the smallest unit of execution inside a process. Threads of one process share its memory (code, data, open files); each has its own stack and a **thread ID**.
+- **Multitasking** is doing more than one task at a time to keep the CPU busy. It can be process-based or thread-based.
+
+| | Process-based (multiprocessing) | Thread-based (multithreading) |
+| --- | --- | --- |
+| Memory | Separate address space for each | Shared address space |
+| Weight | Heavyweight | Lightweight |
+| Communication cost | High | Low |
+| Switching | Slower | Faster |
+| Module | `multiprocessing` | `threading` |
+
+```python
+import threading
+
+def fun(number):
+    for i in range(number):
+        print(i)
+
+t1 = threading.Thread(target=fun, args=(5,))
+t2 = threading.Thread(target=fun, args=(5,))
+t1.start()
+t2.start()
+t1.join()
+t2.join()
+```
+
+`start()` begins the thread and `join()` waits for it to finish.
+
+```python
+import multiprocessing
+import os
+
+def fun(number):
+    print("process id:", os.getpid(), "parent:", os.getppid())
+
+if __name__ == "__main__":
+    print("Cores available:", multiprocessing.cpu_count())
+    p1 = multiprocessing.Process(target=fun, args=(3,))
+    p2 = multiprocessing.Process(target=fun, args=(3,))
+    p1.start()
+    p2.start()
+    p1.join()
+    p2.join()
+```
+
+**Multicore programming** uses several CPU cores in parallel, which in Python means the `multiprocessing` module. `multiprocessing.Pool` manages a pool of worker processes, and `Pool().map(fun, data)` spreads the items across them. Keep process-creating code under `if __name__ == "__main__":`.
+
+Extra note: in CPython the Global Interpreter Lock lets only one thread run Python bytecode at a time. Threads therefore help most with waiting jobs (files, network), and processes help most with CPU-heavy work.
+
+## 13. Debugging
+
+- **String concatenation:** convert `input()` before arithmetic.
+- **Wrong branch:** check the operator and test exact boundaries.
+- **Off by one:** `range` stops before `stop`.
+- **Endless `while`:** change the condition inside the loop.
+- **`IndexError`:** keep indexes between `0` and `len(data) - 1`.
+- **`TypeError`:** check argument count, value types, and whether you changed a tuple or string.
+- **`ValueError`:** check conversions such as `int(input(...))`.
+- **`NameError`:** the name does not exist in this scope or is misspelt.
+- **Import error:** check spelling, file location and the imported name.
+- **Indentation error:** align each block under its `if`, `for`, `while` or `def`.
+
+Routine: identify input, processing and expected output; write the simplest version; run a normal case, a boundary case and bad input; read the traceback from the bottom up; change one thing at a time. Check syntax with `python -m py_compile file.py`, run with `python file.py`.
+
+## 14. Practice patterns
+
+Write these from memory, then compare with the tuition assignments:
+
+1. Read a number and print its multiplication table, the sum of the first N numbers, and its factorial.
+2. Print all even or odd numbers up to a number.
+3. Check whether a number is prime, a palindrome or a perfect number.
+4. Count the digits, add the digits and reverse a number.
+5. Check whether a character is a vowel or a consonant, and print the factors of a number.
+6. Convert marks into a grade with an `if`/`elif`/`else` ladder; test every boundary.
+7. Write one-line lambdas for square, maximum and even/odd.
+8. Use `map`, `filter` and `reduce` to square, select and add the items of a list.
+
+Together: **sequence** runs steps in order, **selection** chooses a path, **iteration** repeats work, **functions** package tasks, **lambdas** keep tiny ones short, and **modules** organise everything into files.

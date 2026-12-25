@@ -1,0 +1,84 @@
+
+#---------------------- QUESTION & ANSWER 1 -----------------------------#
+
+1. Explain the steps to create and use a user defined module
+
+ANS: user defined module is a file created by a user that contains functions, variables and we can import this file as module into another Python file and use its functionality.
+
+like did import Arthematic module in last week session
+from Arithematic import *
+from Arithematic import Addition, Substraction
+import Arithematic as AR
+import Arithematic
+
+#---------------------- QUESTION & ANSWER 2 -----------------------------#
+
+2. Why indentation mandatory in Python while its optional in languages like C, C++ or Java?
+
+ANS: In Python, indentation is mandatory because it defines the beginning and end of function block.
+
+other languages like C, C++, and Java etc use curly braces {} to define code blocks, so indentation is optional their.
+
+
+#---------------------- QUESTION & ANSWER 3 -----------------------------#
+
+3. What is an IndentationError? When does Python raise this error?
+ANS: IndentationError shown when missing indentation in the code specifically for function, if, for, or while .... where : is added.
+
+
+#---------------------- QUESTION & ANSWER 4 -----------------------------#
+
+4. What are the different ways to import a module? Which one is recommended and why?
+
+Answer:
+from Arithematic import *
+from Arithematic import Addition, Substraction
+import Arithematic as AR
+import Arithematic
+
+
+#---------------------- QUESTION & ANSWER 5-----------------------------#
+
+5. How does Python internally identify the start and end of a code block using indentation?
+
+ANS: internally not sure how
+website syas
+INDENT when the block begins.
+DEDENT when the block ends.
+
+
+#---------------------- QUESTION & ANSWER 6-----------------------------#
+
+6. Why is from module import * discouraged in professional code?
+
+ANS:  because it can imports all functions and variables etc. from module.
+it may cause performance and it can make code difficult to understand and maintain which imported from where etc.
+
+
+#---------------------- QUESTION & ANSWER 7-----------------------------#
+
+7. How does modular programming improve code reusability, testing, and maintenance?
+
+ANS: having Models can segregate and bifurcate code based on category so it can tracked, understand and maintainable.
+and its function so it can be reused and test separately. change in function needed only once so it can maintanable.
+
+
+
+#---------------------- QUESTION & ANSWER 8-----------------------------#
+
+8. What happens internally when Python executes an import module_name statement?
+
+ANS: When Python executes an import statement, it will import all the function and code into main file.
+
+
+#---------------------- QUESTION & ANSWER 9-----------------------------#
+
+9. What happens if a module contains print statements outside any function?
+ANS:print can be execute when the it imported and run main file then that can execute for the once as its not function for reusaable
+
+
+#---------------------- QUESTION & ANSWER 9-----------------------------#
+
+10. Explain why Python modules are considered the foundation of scalable software design.
+
+ANS: Because python can divided large applications into smaller, manageable, and reusable modules.

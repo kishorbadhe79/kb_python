@@ -1,0 +1,80 @@
+#---------------------- QUESTION & ANSWER 1 -----------------------------#
+
+1. What is the difference between local and global variables?
+
+Local variable is declared inside a function and can be accessed only within that function...
+and Global variable is declared outside functions and can be accessed throughout the script / module
+
+
+#---------------------- QUESTION & ANSWER 2 -----------------------------#
+
+2. Why should excessive use of global variables be avoided in large programs?
+
+avoid Excessive use of global variables for performance increment or may be variable referane where is what i think ??
+
+
+#---------------------- QUESTION & ANSWER 3 -----------------------------#
+
+3. Explain the use of the global keyword. When should it be used?
+global keyword allows a function to assign a value to a variable defined at the global level not in same function
+
+
+#---------------------- QUESTION & ANSWER 4 -----------------------------#
+
+4. What is the special variable __name__ in Python? Who assigns its value?
+ANS:  __name__ is a special default / built-in variable in Python, It identifies the name of page.
+
+
+#---------------------- QUESTION & ANSWER 5 -----------------------------#
+
+5. What is the meaning of __main__ in Python .... 
+
+__main__ is the name assigned to the page which is executed directly as starting.
+if call __name__ variable then show "__main__" for that file
+
+
+
+#---------------------- QUESTION & ANSWER 6 -----------------------------#
+
+6. Can a function return another function? Explain conceptually.
+ASNS: DONT KNOW - websites says its possible through return as in variable - I need to learn this more practically tomorrow 
+
+
+
+
+#---------------------- QUESTION & ANSWER 7 -----------------------------#
+
+7. What is a module in Python? How is it different from a function?
+
+A function is a reusable block of code designed to perform a specific task.
+and A module is a Python file which can have such multiple functions added
+
+
+
+
+#---------------------- QUESTION & ANSWER 8 -----------------------------#
+
+8. Explain what happens to __name__ if a Python file is executed directly and when the same file is imported as a module.
+
+Shows "__main__" when file executed as starter.
+Shows "__ModuleName__" when file imported
+
+
+
+#---------------------- QUESTION & ANSWER 9 -----------------------------#
+
+9. __name__  usage while coding ?
+as to create custom starter function as good programming and code can initiate from there and can be a starting point
+
+
+
+#---------------------- QUESTION & ANSWER 10 -----------------------------#
+
+10. Explain the difference between return x, return x, y, and return.
+
+
+return x         :  Returns a single value.
+return x, y    :   Returns a two value as in list / tople
+rerung          : to end the function (as per site)
+
+

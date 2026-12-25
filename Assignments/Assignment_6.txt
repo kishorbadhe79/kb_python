@@ -1,0 +1,112 @@
+#---------------------- QUESTION & ANSWER 1 -----------------------------#
+
+1. What is a user defined function in Python? Why do we need functions instead of writing code repeatedly?
+
+Ans: A user defined function is a block of code by the programmer for specific task to perform whenever needed. can create functions using the def keyword.
+
+> Write code once and use it multiple times so to achieve Code reusability
+> No need to write the same code repeatedly to avoid repetitions
+> Changes can be made in one place whenever needed and it can reflet all calls
+> Programs become easier to understand and optimzed instead of long code
+
+Think of a washing machine. You don't build a new machine every time you want washing cloath. can simply press button to use the existing machine function.
+
+same ways a function is written once and called whenever required.
+
+
+#---------------------- QUESTION & ANSWER 2 -----------------------------#
+
+2. Explains the syntax of functions definition using the def keyword. Why is the colon (:) mandatory?
+ANS: In Python, we define a function using the "def" keyword, followed by the function name, parentheses, and a colon.
+
+def specify as defining a function.
+The colon tells Python that an indented block of code follows. Without it  shows SyntaxError.
+
+examples:
+def Display(input1, input2):
+    print("Jay Ganesh...")
+    
+Display(Value1 , Value2 )
+
+Display is the function name.
+() contains parameters, 
+: says the beginning of the function's blocks
+alll Indented statements contain the function's code 
+
+
+#---------------------- QUESTION & ANSWER 3 -----------------------------#
+
+3. What is the importance of indentation inside a function? What happens if indentation is incorrect?
+
+ANS: In Python, indentation is important because it specifyis which statements belong to a defined function.
+
+Indentation-error will be shown if not indented inside function code & program will not proceed
+and may be it can impact the written program logic.
+
+
+#---------------------- QUESTION & ANSWER 4 -----------------------------#
+
+4. Differentiate between defining a function and calling a function. Explain with a shopping mall example.
+
+ANS:  Defining a function means creating a function and specifying what task to perform 
+Calling a function means asking to execute that function whenever we need.
+
+real time example: 
+A shop inside the tushi baug and provides a particular service as same as Function definition
+A customer visits the shop to use that service is as Function call
+
+Similarly, a function is defined first and executes when called
+
+
+#---------------------- QUESTION & ANSWER 5 -----------------------------#
+
+5. Can a Python function exist without any statements inside its body? If yes, how?
+ANS: Yes. Python function can be exist without any content but We cannot leave function block completely blamk so just need to use pass statement
+
+def Display():
+    pass
+
+
+#---------------------- QUESTION & ANSWER 6 -----------------------------#
+
+6. What is the role of the pass statement in a function definition?
+
+ANS: like the scenario mentioned in Q5 
+pass statement is used when we want to define a function but do not want to write its any code temporory.
+by using "pass" can avoid error 
+
+
+#---------------------- QUESTION & ANSWER 7 -----------------------------#
+
+7. What is the difference between parameters and arguments in Python functions?
+
+ANS: its the same for understanding as parameters only :)
+Parameters: Variables written inside the parentheses when defining a function.
+Arguments: Actual values provided when calling the function.
+
+def Display(input1, input2):
+    print(input1, input2)
+
+Display("sometext 1", "Text 2")
+
+
+#---------------------- QUESTION & ANSWER 8 -----------------------------#
+
+8. What happens if the number of arguments passed does not match the function parameters?
+
+ANS: Python raises a TypeError and stops executing the code.
+
+#---------------------- QUESTION & ANSWER 9 -----------------------------#
+
+9. What is a return value in a function?
+A return value is the result that a function process and sends back to where it was called.
+
+
+#---------------------- QUESTION & ANSWER 10 -----------------------------#
+
+10. Can a Python function return multiple values? If yes, how does Python handle it internally?
+
+Yes. Python functions can return multiple values using the return statement. 
+can be with same no. of prarameters
+or with may be list data type
+
