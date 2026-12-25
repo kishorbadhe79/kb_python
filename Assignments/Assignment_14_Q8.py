@@ -1,4 +1,10 @@
+
 # 8. Write a lambda function which accepts two numbers and returns addition.
+
+
+# def add(a, b):
+#     return a + b
+
 add = lambda a, b : a + b
 
 

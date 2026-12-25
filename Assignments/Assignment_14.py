@@ -41,25 +41,25 @@ add = lambda a, b : a + b
 #---------------------- QUESTION & ANSWER 9 -----------------------------#
 
 # 9. Write a lambda function which accepts two numbers and returns multiplication.
-mul = lambda a, b : a * b
+multiplication = lambda a, b : a * b
 
 #---------------------- QUESTION & ANSWER 10 -----------------------------#
 
 # 10. Write a lambda function which accepts three numbers and returns largest number.
-largest = lambda a, b, c : a if a > b and a > c else (b if b > c else c)
+# largest = lambda a, b, c : 
 
 
 def main():
-    print(square(5))            # 25
-    print(cube(3))              # 27
-    print(maximum(10, 20))      # 20
-    print(minimum(10, 20))      # 10
-    print(is_even(8))           # True
-    print(is_odd(8))            # False
-    print(div_by_5(25))         # True
-    print(add(10, 20))          # 30
-    print(mul(4, 5))            # 20
-    print(largest(11, 45, 30))  # 45
+    print(square(5))             # 25
+    print(cube(3))                  # 27
+    print(maximum(10, 20))            # 20
+    print(minimum(10, 20))              # 10
+    print(is_even(8))                # True
+    print(is_odd(8))                  # False
+    print(div_by_5(25))              # True
+    print(add(10, 20))                  # 30
+    print(multiplication(4, 5))        # 20
+ #  print(largest(11, 45, 30))  
 
 
 if __name__ == "__main__":

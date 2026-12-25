@@ -1,5 +1,17 @@
+
+
 # 10. Write a lambda function which accepts three numbers and returns largest number.
-largest = lambda a, b, c : a if a > b and a > c else (b if b > c else c)
+
+def largest(a, b, c):
+    if a > b and a > c:
+        return a
+    elif b > c:
+        return b
+    else:
+        return c
+
+
+# largest = lambda a, b, c :        .... # not sure if this can be done correctly with a single expression 
 
 
 def main():

@@ -1,6 +1,11 @@
-# 2. Write a lambda function which accepts one number and returns cube of that number.
-cube = lambda x : x * x * x
 
+# 2. Write a lambda function which accepts one number and returns cube of that number.
+
+# def cube(x):
+#    return x * x * x
+
+
+cube = lambda x : x * x * x
 
 def main():
     print(cube(3))  # 27

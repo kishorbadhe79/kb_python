@@ -12,8 +12,8 @@ const assignments = [
   { title: "Assignment 11", file: "Assignment_11.py", questions: 5, description: "Number programs: prime, digits, reverse, palindrome", date: "25 December" },
   { title: "Assignment 12", file: "Assignment_12.py", questions: 5, description: "Vowel check, factors, arithmetic, number series", date: "25 December" },
   { title: "Assignment 13", file: "Assignment_13.py", questions: 5, description: "Area, perfect number, binary, and grades", date: "25 December" },
-  { title: "Assignment 14", file: "Assignment_14.py", questions: 10, description: "Lambda functions", date: "29 December" },
-  { title: "Assignment 15", file: "Assignment_15.py", questions: 10, description: "Lambda with map, filter, and reduce", date: "29 December" },
+  { title: "Assignment 14", file: "Assignment_14.py", questions: 10, description: "Lambda functions", date: "29 December", hidden: true },
+  { title: "Assignment 15", file: "Assignment_15.py", questions: 10, description: "Lambda with map, filter, and reduce", date: "29 December", hidden: true },
 ];
 const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Assignments";
 
