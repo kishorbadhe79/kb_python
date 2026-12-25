@@ -1,4 +1,4 @@
-const BASE_URL = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/practice/Assignments";
+const BASE_URL = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Assignments";
 
 const KEYWORDS = "def|return|if|elif|else|for|while|in|import|from|as|pass|and|or|not|True|False|None|global|class|try|except|with|lambda";
 const BUILTINS = "print|input|int|float|str|len|range|type|id|list|set|dict|tuple";

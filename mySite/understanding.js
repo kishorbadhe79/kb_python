@@ -594,7 +594,7 @@ function showError(error) {
   const title = document.createElement("strong");
   title.textContent = "The revision guide could not be loaded.";
   const detail = document.createElement("p");
-  detail.textContent = `${error.message}. If you have just edited the notes, push them to the practice branch so the published page can read them.`;
+  detail.textContent = `${error.message}. If you have just edited the notes, push them to the main branch so the published page can read them.`;
   const retry = document.createElement("button");
   retry.type = "button";
   retry.className = "button";

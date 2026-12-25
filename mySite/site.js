@@ -15,7 +15,7 @@ const assignments = [
   { title: "Assignment 14", file: "Assignment_14.py", description: "Lambda functions", date: "29 December", hidden: true },
   { title: "Assignment 15", file: "Assignment_15.py", description: "Lambda with map, filter, and reduce", date: "29 December", hidden: true },
 ];
-const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/practice/Assignments";
+const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Assignments";
 
 const assignmentList = document.querySelector("#assignment-list");
 
@@ -118,7 +118,7 @@ if (assignmentTitle) {
 }
 
 // The PDFs sit outside mySite/, so the published site links to them on GitHub.
-const documentsBaseUrl = "https://github.com/kishorbadhe79/kb_python/blob/practice/ForReferance";
+const documentsBaseUrl = "https://github.com/kishorbadhe79/kb_python/blob/main/ForReferance";
 if (!["localhost", "127.0.0.1", ""].includes(location.hostname)) {
   for (const link of document.querySelectorAll('a[href^="../ForReferance/"]')) {
     link.href = `${documentsBaseUrl}/${link.getAttribute("href").slice("../ForReferance/".length)}`;
