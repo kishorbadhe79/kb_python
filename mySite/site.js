@@ -1,19 +1,19 @@
 const assignments = [
   { title: "Assignment 1", file: "Assignment_1.txt", description: "Python basics and language fundamentals", date: "13 December" },
-  { title: "Assignment 2", file: "Assignment_2.py", description: "Python values, variables, and types", date: "13 December" },
+  { title: "Assignment 2", file: "Assignment_2.py", questions: 10, description: "Python values, variables, and types", date: "13 December" },
   { title: "Assignment 3", file: "Assignment_3.txt", description: "User-defined functions, scope, and dynamic typing", date: "21 December" },
   { title: "Assignment 4", file: "Assignment_4.txt", description: "List, tuple, string, dictionary, and range", date: "21 December" },
   { title: "Assignment 5", file: "Assignment_5.txt", description: "bytes, bytearray, None, bool, and set", date: "21 December" },
   { title: "Assignment 6", file: "Assignment_6.txt", description: "Functions and reusable code", date: "23 December" },
   { title: "Assignment 7", file: "Assignment_7.txt", description: "Variables, scope, and Python modules", date: "23 December" },
   { title: "Assignment 8", file: "Assignment_8.txt", description: "Creating and using a user-defined module", date: "23 December" },
-  { title: "Assignment 9", file: "Assignment_9.py", description: "Programs with functions: greater, square, cube, divisibility", date: "24 December"  },
-  { title: "Assignment 10", file: "Assignment_10.py", description: "Loops: table, sum, factorial, even and odd numbers", date: "24 December"  },
-  { title: "Assignment 11", file: "Assignment_11.py", description: "Number programs: prime, digits, reverse, palindrome", date: "25 December" },
-  { title: "Assignment 12", file: "Assignment_12.py", description: "Vowel check, factors, arithmetic, number series", date: "25 December" },
-  { title: "Assignment 13", file: "Assignment_13.py", description: "Area, perfect number, binary, and grades", date: "25 December" },
-  { title: "Assignment 14", file: "Assignment_14.py", description: "Lambda functions", date: "29 December", hidden: true },
-  { title: "Assignment 15", file: "Assignment_15.py", description: "Lambda with map, filter, and reduce", date: "29 December", hidden: true },
+  { title: "Assignment 9", file: "Assignment_9.py", questions: 5, description: "Programs with functions: greater, square, cube, divisibility", date: "24 December"  },
+  { title: "Assignment 10", file: "Assignment_10.py", questions: 5, description: "Loops: table, sum, factorial, even and odd numbers", date: "24 December"  },
+  { title: "Assignment 11", file: "Assignment_11.py", questions: 5, description: "Number programs: prime, digits, reverse, palindrome", date: "25 December" },
+  { title: "Assignment 12", file: "Assignment_12.py", questions: 5, description: "Vowel check, factors, arithmetic, number series", date: "25 December" },
+  { title: "Assignment 13", file: "Assignment_13.py", questions: 5, description: "Area, perfect number, binary, and grades", date: "25 December" },
+  { title: "Assignment 14", file: "Assignment_14.py", questions: 10, description: "Lambda functions", date: "29 December" },
+  { title: "Assignment 15", file: "Assignment_15.py", questions: 10, description: "Lambda with map, filter, and reduce", date: "29 December" },
 ];
 const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Assignments";
 
@@ -71,8 +71,14 @@ if (assignmentList) {
 const assignmentTitle = document.querySelector("#assignment-title");
 
 if (assignmentTitle) {
-  const file = new URLSearchParams(window.location.search).get("file");
+  const params = new URLSearchParams(window.location.search);
+  const file = params.get("file");
   const assignment = assignments.find((item) => item.file === file);
+  const questionCount = assignment?.questions ?? 0;
+  const requested = Number(params.get("q"));
+  const question = Number.isInteger(requested) && requested >= 1 && requested <= questionCount ? requested : 0;
+  const questionFile = question ? assignment.file.replace(/\.py$/, `_Q${question}.py`) : file;
+  const tabs = document.querySelector("#question-tabs");
   const eyebrow = document.querySelector("#assignment-eyebrow");
   const status = document.querySelector("#assignment-status");
   const content = document.querySelector("#assignment-content");
@@ -85,13 +91,30 @@ if (assignmentTitle) {
       return;
     }
 
-    assignmentTitle.textContent = assignment.title;
+    assignmentTitle.textContent = question ? `${assignment.title} · Question ${question}` : assignment.title;
     if (assignment.date) {
       eyebrow.textContent = `Assignment · ${assignment.date}`;
     }
+
+    if (questionCount) {
+      const base = `assignment.html?file=${encodeURIComponent(assignment.file)}`;
+      const entries = [["All", 0], ...Array.from({ length: questionCount }, (_, i) => [`Q${i + 1}`, i + 1])];
+      for (const [label, number] of entries) {
+        const tab = document.createElement("a");
+        tab.className = "question-tab";
+        tab.href = number ? `${base}&q=${number}` : base;
+        tab.textContent = label;
+        if (number === question) {
+          tab.setAttribute("aria-current", "page");
+        }
+        tabs.append(tab);
+      }
+      tabs.hidden = false;
+    }
+
     status.textContent = "Loading assignment…";
-    const remotePath = `${assignmentBaseUrl}/${encodeURIComponent(assignment.file)}`;
-    const localPath = new URL(`../Assignments/${encodeURIComponent(assignment.file)}`, location.href).href;
+    const remotePath = `${assignmentBaseUrl}/${encodeURIComponent(questionFile)}`;
+    const localPath = new URL(`../Assignments/${encodeURIComponent(questionFile)}`, location.href).href;
     const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
     originalFile.href = remotePath;
     originalFile.hidden = false;
@@ -108,7 +131,7 @@ if (assignmentTitle) {
       content.textContent = await response.text();
       content.hidden = false;
       status.textContent = "";
-      document.title = `${assignment.title} | Python Learning`;
+      document.title = `${assignmentTitle.textContent} | Python Learning`;
     } catch (error) {
       status.textContent = `${error.message} You can still open the original file below.`;
     }

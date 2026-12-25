@@ -524,6 +524,33 @@ h2 {
   color: var(--muted);
 }
 
+.question-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+
+.question-tab {
+  padding: 4px 12px;
+  color: var(--brand-dark);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.question-tab:hover {
+  border-color: var(--brand);
+}
+
+.question-tab[aria-current="page"] {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
 .assignment-content {
   overflow-x: auto;
   margin: 16px 0;
