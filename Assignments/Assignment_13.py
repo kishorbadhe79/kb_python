@@ -10,8 +10,7 @@ def RectangleArea(length, width):
 
 # 2. Write a program which accepts radius of circle and prints area of circle.
 
-def CircleArea(radius):
-    pi = 3.14
+def CircleArea(radius, pi = 3.14):
     return pi * radius * radius
 
 
@@ -60,17 +59,22 @@ def DisplayGrade(marks):
 def main():
     length = int(input("Enter length : "))
     width = int(input("Enter width : "))
-    print("Area of rectangle is", RectangleArea(length, width))
+    Area = RectangleArea(length, width)
+    print("Area of rectangle is", Area)
 
     radius = float(input("Enter radius : "))
-    print("Area of circle is", CircleArea(radius))
+    Area = CircleArea(radius)
+    print("Area of circle is", Area)
 
     no = int(input("Enter number : "))
+
     if CheckPerfect(no):
         print("Perfect Number")
     else:
         print("Not a Perfect Number")
-    print("Binary is", ToBinary(no))
+
+    Result = ToBinary(no)
+    print("Binary is", Result)
 
     marks = int(input("Enter marks : "))
     DisplayGrade(marks)

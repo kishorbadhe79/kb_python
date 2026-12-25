@@ -1,4 +1,8 @@
+
+
 # 5. Write a program which accepts marks and displays grade.
+
+
 #    >= 75 -> Distinction, >= 60 -> First Class, >= 50 -> Second Class, < 50 -> Fail
 
 def DisplayGrade(marks):

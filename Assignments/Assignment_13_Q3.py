@@ -1,5 +1,8 @@
+
 # 3. Write a program which accepts one number and checks whether it is perfect number or not.
-#    Input: 6     Output: Perfect Number
+
+#    Input:6     Output: Perfect Number ...... > this is reffered as this one is bit confusing for me due to Perfect Number calculations.
+
 
 def CheckPerfect(no):
     total = 0
