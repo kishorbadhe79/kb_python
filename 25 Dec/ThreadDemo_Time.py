@@ -20,8 +20,8 @@ def SumOdd(No):
 
 def main():
     start_time = time.perf_counter()
-    SumEven(1000000)
-    SumOdd(1000000)
+    SumEven(10000)
+    SumOdd(10000)
     end_time = time.perf_counter()
 
     print(f"Time required : {end_time - start_time:.4f}")
