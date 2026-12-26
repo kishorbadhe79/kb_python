@@ -141,9 +141,10 @@ if (assignmentTitle) {
 }
 
 // The PDFs sit outside mySite/, so the published site links to them on GitHub.
-const documentsBaseUrl = "https://github.com/kishorbadhe79/kb_python/blob/main/ForReferance";
+const documentsPath = "ref/try1/Try%20and%20test%20it/ForReferance";
+const documentsBaseUrl = `https://github.com/kishorbadhe79/kb_python/blob/main/${documentsPath}`;
 if (!["localhost", "127.0.0.1", ""].includes(location.hostname)) {
-  for (const link of document.querySelectorAll('a[href^="../ForReferance/"]')) {
-    link.href = `${documentsBaseUrl}/${link.getAttribute("href").slice("../ForReferance/".length)}`;
+  for (const link of document.querySelectorAll(`a[href^="../${documentsPath}/"]`)) {
+    link.href = `${documentsBaseUrl}/${link.getAttribute("href").slice(`../${documentsPath}/`.length)}`;
   }
 }
