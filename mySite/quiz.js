@@ -21,6 +21,7 @@ const els = {
   warningsList: $("#warnings-list"),
   runMode: $("#run-mode"),
   runCount: $("#run-count"),
+  qNavSummary: $("#q-nav-summary"),
   qNav: $("#q-nav"),
   qBack: $("#q-back"),
   runFill: $("#run-fill"),
@@ -243,6 +244,7 @@ function goTo(position) {
 
 function renderNav() {
   els.qNav.replaceChildren();
+  els.qNavSummary.textContent = `${answeredCount()} of ${session.items.length} answered`;
   session.items.forEach((item, position) => {
     const li = document.createElement("li");
     const button = document.createElement("button");

@@ -52,7 +52,7 @@
 
         <div class="quiz-panel">
           <div class="panel-head">
-            <h2><span class="step">1</span>Choose topics</h2>
+            <h2><span class="step">A</span>Choose topics</h2>
             <div class="panel-tools">
               <button type="button" class="link-button" id="pick-all">All</button>
               <button type="button" class="link-button" id="pick-none">None</button>
@@ -62,7 +62,7 @@
         </div>
 
         <div class="quiz-panel">
-          <div class="panel-head"><h2 id="mode-label"><span class="step">2</span>Choose a mode</h2></div>
+          <div class="panel-head"><h2 id="mode-label"><span class="step">B</span>Choose a mode</h2></div>
           <div class="mode-cards" role="radiogroup" aria-labelledby="mode-label" id="mode-group">
             <button type="button" role="radio" data-mode="practice" aria-checked="false">
               <strong>Practice</strong>
@@ -76,7 +76,7 @@
         </div>
 
         <div class="quiz-panel">
-          <div class="panel-head"><h2 id="count-label"><span class="step">3</span>How many questions</h2></div>
+          <div class="panel-head"><h2 id="count-label"><span class="step">C</span>How many questions</h2></div>
           <div class="segmented" role="group" aria-labelledby="count-label" id="count-group">
             <button type="button" data-count="5">5</button>
             <button type="button" data-count="10">10</button>
@@ -112,7 +112,14 @@
           <button type="button" class="link-button" id="quit-quiz">Quit</button>
         </div>
 
-        <ol class="q-nav" id="q-nav" aria-label="Jump to a question"></ol>
+        <details class="q-nav-panel">
+          <summary>
+            <span class="q-nav-chevron" aria-hidden="true">›</span>
+            <span class="q-nav-title">Question navigator</span>
+            <span class="q-nav-summary" id="q-nav-summary"></span>
+          </summary>
+          <ol class="q-nav" id="q-nav" aria-label="Jump to a question"></ol>
+        </details>
 
         <article class="question-card">
           <p class="question-topic" id="q-topic"></p>
