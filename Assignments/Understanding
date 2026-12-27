@@ -121,6 +121,24 @@ An **iterable** is anything you can loop over with `for`. A **sequence** is an o
 
 A one-item tuple needs a comma: `(10,)`. An empty set is `set()`, because `{}` is an empty dict.
 
+It is the comma that makes a tuple, not the brackets. Brackets around one value are only grouping:
+
+```python
+A = 11
+B = "11"
+C = (11)         # just 11
+D = [11]
+E = (11,)
+F = (11, 10,)    # a trailing comma is allowed
+
+print(type(A))   # <class 'int'>
+print(type(B))   # <class 'str'>
+print(type(C))   # <class 'int'>, not a tuple
+print(type(D))   # <class 'list'>
+print(type(E))   # <class 'tuple'>
+print(type(F))   # <class 'tuple'>
+```
+
 ```python
 students = ["Amit", "Rahul", "Sneha"]
 print(students[0])            # Amit
@@ -454,6 +472,47 @@ print(total)                              # 21
 
 `filter` and `map` return iterators, so wrap them in `list()` to see the values. `reduce` works cumulatively: for `[1, 2, 3, 4]` it computes `((1+2)+3)+4 = 10`. You can pass a normal `def` function instead of a lambda.
 
+### Writing your own filter, map and reduce
+
+The built-ins are just loops that call a function you hand them. Writing them yourself (`MarvellousTools.py`) shows how they work:
+
+```python
+def filterX(Task, Elements):
+    Result = []
+    for no in Elements:
+        if Task(no) == True:
+            Result.append(no)
+    return Result
+
+def MapX(Task, Elements):
+    Result = []
+    for no in Elements:
+        Result.append(Task(no))
+    return Result
+
+def ReduceX(Task, Elements):
+    Ret = 0
+    for no in Elements:
+        Ret = Task(Ret, no)
+    return Ret
+```
+
+```python
+CheckEven = lambda No: No % 2 == 0
+Increment = lambda No: No + 1
+Addition = lambda A, B: A + B
+
+Data = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+FData = filterX(CheckEven, Data)     # [2, 4, 6, 8]
+MData = MapX(Increment, FData)       # [3, 5, 7, 9]
+RData = ReduceX(Addition, MData)     # 24
+```
+
+- `filterX` and `MapX` start with an empty list and build the result; `ReduceX` starts with an accumulator (`0`) and updates it with each item.
+- Forgetting `return Ret` in `ReduceX` makes it return `None`.
+- Starting the accumulator at `0` suits addition; multiplication would need `1`.
+- A function name passed as an argument (`CheckEven`) is not called with `()`. The helper calls it.
+
 ## 11. Modules and entry point
 
 A module is simply a `.py` file of variables, functions and classes you can reuse. Modules give reusability, organisation, less duplication and easier maintenance.
@@ -509,6 +568,34 @@ if __name__ == "__main__":
 
 Run directly, all four lines print. Imported, only the first two print and `Display()` is not called. The guard lets a file offer functions without running its program on import. Put the real work in `main()` behind the guard.
 
+### Using your own module and system information
+
+`from MarvellousTools import *` brings every function of your own module into the client file (`MarvellousClient.py`), which must sit in the same folder. For a user-defined module with a few functions this is convenient, but `import MarvellousTools` keeps names clearer.
+
+`psutil` is a third-party module (`pip install psutil`) and `platform` is built in. Together they report the machine:
+
+```python
+import platform
+import psutil
+
+print(platform.processor())                 # processor name
+print(platform.machine())                   # architecture, such as arm64
+print(psutil.cpu_count(logical=False))      # physical cores
+print(psutil.cpu_count(logical=True))       # logical cores
+
+RAM = psutil.virtual_memory()
+print(RAM.total / (1024 ** 3), "GB")        # bytes to GB
+
+HDD = psutil.disk_usage("/")
+print(HDD.total / (1024 ** 3), "GB")
+print(HDD.used, HDD.free)
+```
+
+- Without parentheses, `platform.processor` is the function itself, not its result.
+- `psutil.virtual_memory()` and `psutil.disk_usage("/")` give objects with `total`, `used` and `free` in bytes. Divide by `1024 ** 3` for GB.
+- `psutil.sensors_battery()` returns `None` on a machine with no battery, so `.power_plugged` would fail there.
+- If the editor says `psutil` cannot be resolved, it is not installed for the selected interpreter: run `pip install psutil`.
+
 ## 12. Multitasking and concurrency
 
 - A **program** is a set of static instructions. A **process** is a program in execution with its own memory, identified by a **PID** (`os.getpid()`).
@@ -540,6 +627,55 @@ t2.join()
 
 `start()` begins the thread and `join()` waits for it to finish.
 
+`threading.get_ident()` returns the ID of the thread that calls it. The `main()` function runs in the main thread; a function started with `threading.Thread(target=Demo)` runs in a new thread, so it prints a different ID. Pass the function name without `()`: `target=Demo`. Calling a function directly (`Demo()`) runs it in the current thread.
+
+```python
+t1 = threading.Thread(target=Demo)
+t2 = threading.Thread(target=Hello)
+t1.start()
+t2.start()           # both threads now run alongside main
+```
+
+### Measuring time
+
+`time.perf_counter()` gives a high-resolution clock value in seconds. Take it before and after the work and subtract:
+
+```python
+import time
+
+start_time = time.perf_counter()
+SumEven(10000)
+SumOdd(10000)
+end_time = time.perf_counter()
+print(f"Time required : {end_time - start_time:.4f}")
+```
+
+Called one after the other, `SumEven` and `SumOdd` take the sum of their times. That is the baseline to compare against when the two jobs run in separate threads or processes. `range(2, No, 2)` stops before `No`, so `No` itself is not added.
+
+### Serial and parallel with threads
+
+Serial processing runs one call after the other. With threads, create a `Thread` for each function, pass its arguments as a tuple in `args`, and start it:
+
+```python
+def main():
+    print("Main thread started")
+    t1 = threading.Thread(target=Add, args=(11, 10,))
+    t2 = threading.Thread(target=Sub, args=(11, 10,))
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+    print("Main thread Terminated")
+```
+
+- Creating a `Thread` does nothing until `start()` is called. If you only create `t1` and `t2`, `Add` and `Sub` never run.
+- `join()` makes the main thread wait. Without it, the code after `start()` keeps running, so a timer stopped right after `start()` shows a tiny, wrong time (about `0.0017` seconds in the practical), not the time the threads need.
+- To time the threads, call `join()` on both before reading `end_time`.
+- Use `args=(900000,)` with the comma: a one-item `args` must be a tuple.
+- In CPython the Global Interpreter Lock stops two threads from running Python bytecode at once, so a CPU-heavy `SumEven` and `SumOdd` do not run much faster in threads.
+
+### Processes and multicore
+
 ```python
 import multiprocessing
 import os
@@ -558,6 +694,40 @@ if __name__ == "__main__":
 ```
 
 **Multicore programming** uses several CPU cores in parallel, which in Python means the `multiprocessing` module. `multiprocessing.Pool` manages a pool of worker processes, and `Pool().map(fun, data)` spreads the items across them. Keep process-creating code under `if __name__ == "__main__":`.
+
+- `os.getpid()` is the ID of the current process and `os.getppid()` is its parent's ID. For a plain script the parent is the terminal or shell. A process started with `multiprocessing.Process` reports the process that started it as its parent, so `SumEven` and `SumOdd` both show the main process ID as their PPID.
+- `multiprocessing.Process(target=SumEven, args=(900000,))` works like `Thread`: `start()` begins it and `join()` waits for it.
+- A function that calls `os.getpid()` inside a process is a quick way to prove the work runs in a different process.
+
+CPU-heavy work such as the sum of cubes shows the difference clearly (`SumCube(5)` is `1 + 8 + 27 + 64 + 125 = 225`):
+
+```python
+def SumCube(no):
+    Sum = 0
+    for i in range(1, no + 1):
+        Sum = Sum + (i ** 3)
+    return Sum
+
+def main():
+    Data = [1000000, 2000000, 3000000, 4000000]
+
+    # serial: one process handles every item
+    Result = []
+    for no in Data:
+        Result.append(SumCube(no))
+
+    # multicore: one worker per core handles the items
+    pObj = multiprocessing.Pool()
+    Result = pObj.map(SumCube, Data)
+    pObj.close()
+    pObj.join()
+    print(Result)
+```
+
+- `Pool()` starts one worker per CPU core by default. `map` splits `Data` among them and returns the results in the same order as `Data`.
+- `close()` says no more work will be added; `join()` waits for the workers to finish.
+- Printing `os.getpid()` inside `SumCube` shows several worker PIDs, all different from the main process PID.
+- Measure with `time.perf_counter()` around the serial loop and around the `Pool().map` call, and compare. Starting workers has a cost, so a pool only wins when each item takes long enough.
 
 Extra note: in CPython the Global Interpreter Lock lets only one thread run Python bytecode at a time. Threads therefore help most with waiting jobs (files, network), and processes help most with CPU-heavy work.
 
@@ -588,5 +758,9 @@ Write these from memory, then compare with the tuition assignments:
 6. Convert marks into a grade with an `if`/`elif`/`else` ladder; test every boundary.
 7. Write one-line lambdas for square, maximum and even/odd.
 8. Use `map`, `filter` and `reduce` to square, select and add the items of a list.
+9. Write your own `filterX`, `MapX` and `ReduceX` with a `Task` function and a list, and call them with lambdas.
+10. Report the processor, cores, RAM and disk size with `platform` and `psutil`.
+11. Add the even and odd numbers below a limit in two threads, then in two processes, and time each with `perf_counter()` after `join()`.
+12. Find the sum of cubes `1³ + 2³ + … + n³` for a list of numbers serially and with `Pool().map`, and compare the times.
 
 Together: **sequence** runs steps in order, **selection** chooses a path, **iteration** repeats work, **functions** package tasks, **lambdas** keep tiny ones short, and **modules** organise everything into files.

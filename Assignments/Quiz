@@ -389,6 +389,25 @@ Q: When should you use a tuple?
 - For a task list that keeps growing
 Why: Fixed data suits an immutable tuple.
 
+Q: What does this code print?
+```python
+A = (11)
+B = (11,)
+print(type(A), type(B))
+```
+- `<class 'tuple'> <class 'tuple'>`
+- `<class 'int'> <class 'int'>`
++ `<class 'int'> <class 'tuple'>`
+- `<class 'tuple'> <class 'int'>`
+Why: The comma makes a tuple. Brackets around one value only group it.
+
+Q: Which of these is a tuple?
+- `(11)`
+- `[11]`
++ `(11, 10,)`
+- `"11"`
+Why: A trailing comma is allowed in a tuple, and `(11, 10,)` has two items.
+
 ## 5. Input, output, arithmetic
 
 Q: What type does `input()` give back?
@@ -646,6 +665,102 @@ Q: What is the default `step` of `range()`?
 + 1
 - 2
 Why: `range(start, stop, step)` uses 0 for start and 1 for step when they are left out.
+
+Q: What does this print?
+```python
+total = 0
+for i in range(2, 11, 2):
+    total += i
+print(total)
+```
+- 20
++ 30
+- 36
+- 55
+Why: `range(2, 11, 2)` gives 2, 4, 6, 8, 10, and their sum is 30.
+
+Q: What does `range(5)` give?
+- 1 2 3 4 5
++ 0 1 2 3 4
+- 0 1 2 3 4 5
+Why: With one argument `range(stop)` starts at 0 and stops before `stop`.
+
+Q: What does `range(1, 10, 3)` give?
+- 1 4 7 10
++ 1 4 7
+- 3 6 9
+- 1 3 6 9
+Why: It adds 3 each time (1, 4, 7); the next value, 10, is not below the stop of 10.
+
+Q: What does this print?
+```python
+for i in range(2, 10, 2):
+    print(i, end=" ")
+```
+- `2 4 6 8 10`
+- `4 6 8`
++ `2 4 6 8`
+Why: The stop value 10 is never included, which is why a sum of evens up to `No` written as `range(2, No, 2)` misses `No` itself.
+
+Q: How many times does this loop run?
+```python
+n = 345
+count = 0
+while n > 0:
+    n = n // 10
+    count += 1
+print(count)
+```
+- 1
+- 2
++ 3
+- 345
+Why: `n` becomes 34, then 3, then 0, so the body runs 3 times (the number of digits).
+
+Q: What does this print?
+```python
+for i in range(1, 4):
+    print("*" * i)
+```
+- Three lines, each with one star
++ A star, two stars, then three stars, on three lines
+- `***` printed three times
+Why: `"*" * i` repeats the star `i` times for i = 1, 2, 3.
+
+Q: What does this print?
+```python
+fact = 1
+for i in range(1, 6):
+    fact = fact * i
+print(fact)
+```
+- 15
+- 24
++ 120
+- 720
+Why: 1 × 2 × 3 × 4 × 5 = 120. The loop stops before 6.
+
+Q: What does this print?
+```python
+for ch in "Hi!":
+    print(ch)
+```
+- `Hi!` on one line
++ `H`, `i` and `!` on three separate lines
+- Nothing, a string cannot be looped over
+Why: A string is a sequence, so `for` visits it one character at a time.
+
+Q: A `break` is inside the inner of two nested loops. What does it stop?
++ Only the inner loop
+- Both loops
+- The whole program
+Why: `break` leaves the innermost loop that contains it; the outer loop carries on.
+
+Q: How does a `while True:` loop normally end?
+- It cannot end
++ A `break` (or `return`) inside the loop runs
+- Python stops it after 100 rounds
+Why: The condition is always true, so something inside the loop has to leave it.
 
 ## 8. Functions
 
@@ -917,6 +1032,108 @@ Q: Which lambda gives the larger of two numbers?
 - `lambda a: a`
 Why: A lambda can hold a conditional expression, but still only one expression.
 
+Q: What does this print?
+```python
+print(filter(lambda x: x > 3, [1, 5, 2, 8]))
+```
+- `[5, 8]`
++ A filter object such as `<filter object at 0x...>`
+- `True`
+Why: `filter` returns an iterator. Use `list(filter(...))` to see the kept items.
+
+Q: What does this print?
+```python
+print(list(filter(lambda x: x > 3, [1, 5, 2, 8])))
+```
+- `[1, 2]`
+- `[True, False, False, True]`
++ `[5, 8]`
+Why: `filter` keeps the items for which the lambda is true, not the true/false results.
+
+Q: What does this print?
+```python
+print(list(map(lambda x: x * 2, [1, 2, 3])))
+```
++ `[2, 4, 6]`
+- `[1, 2, 3, 1, 2, 3]`
+- `12`
+Why: `map` returns one result for every item, in the same order.
+
+Q: Which of `filter`, `map` and `reduce` can return fewer items than it was given?
+- `map`
+- `reduce`
++ `filter`
+Why: `filter` drops items, `map` keeps the same count, and `reduce` collapses everything into one value.
+
+Q: What does this print?
+```python
+from functools import reduce
+print(reduce(lambda a, b: a if a > b else b, [3, 9, 2]))
+```
+- `[3, 9, 2]`
+- 14
++ 9
+Why: At each step the larger of the two values is kept, so the final result is the maximum.
+
+Q: This user-defined `ReduceX` is written without a `return`. What does `print(ReduceX(Addition, [3, 5, 7, 9]))` show?
+```python
+Addition = lambda A, B: A + B
+
+def ReduceX(Task, Elements):
+    Ret = 0
+    for no in Elements:
+        Ret = Task(Ret, no)
+```
+- 24
++ `None`
+- 0
+Why: The loop computes 24, but a function without `return` gives back `None`. Add `return Ret`.
+
+Q: In `ReduceX` the starting value of `Ret` is `0`. What goes wrong if `Task` multiplies?
+- Nothing, 0 works for every operation
++ The result is always 0
+- It raises an error
+Why: 0 is the starting value for addition. For multiplication start with 1.
+
+Q: How do you pass the function `CheckEven` to `filterX(Task, Elements)`?
+- `filterX(CheckEven(), Data)`
++ `filterX(CheckEven, Data)`
+- `filterX("CheckEven", Data)`
+Why: Pass the function name without `()`. `filterX` calls it with `Task(no)`. With `()` you would call it at once, without an argument.
+
+Q: What does this print?
+```python
+CheckEven = lambda No: No % 2 == 0
+Increment = lambda No: No + 1
+
+Data = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+FData = list(filter(CheckEven, Data))
+MData = list(map(Increment, FData))
+print(MData)
+```
+- `[2, 4, 6, 8]`
++ `[3, 5, 7, 9]`
+- `[2, 3, 4, 5, 6, 7, 8, 9, 10]`
+Why: `filter` keeps 2, 4, 6, 8, then `map` adds 1 to each.
+
+Q: What does this print?
+```python
+from functools import reduce
+Data = [3, 5, 7, 9]
+print(reduce(lambda a, b: a + b, Data))
+```
+- `[3, 5, 7, 9]`
+- 9
++ 24
+- 16
+Why: 3 + 5 + 7 + 9 = 24, the same value as the final step of filter, map and reduce on 1 to 9.
+
+Q: In the filter, map and reduce chain, which step must come before the others to keep only the even numbers?
++ `filter`
+- `map`
+- `reduce`
+Why: `filter` selects the items, `map` changes them, and `reduce` combines the result into one value.
+
 ## 11. Modules and entry point
 
 Q: What is a module in Python?
@@ -985,6 +1202,81 @@ Q: What does Python do when it runs `import module_name`?
 - It only checks that the file exists
 Why: Later imports of the same module reuse the cached module.
 
+Q: Which of these is a built-in module that ships with Python?
+- `psutil`
++ `platform`
+- `numpy`
+Why: `platform` and `time` come with Python. `psutil` is third-party and needs `pip install psutil`.
+
+Q: The editor says `Import "psutil" could not be resolved`. What is the usual fix?
+- Rename the file
+- Delete `__pycache__`
++ Run `pip install psutil` for the interpreter you are using
+Why: The module is not installed for that interpreter. Selecting the right interpreter in the editor also matters.
+
+Q: What does running `import psutil` show when `psutil` is not installed?
+- Nothing
++ `ModuleNotFoundError: No module named 'psutil'`
+- `NameError`
+Why: Python cannot find the package, so the import fails with `ModuleNotFoundError`.
+
+Q: What does this print?
+```python
+import platform
+print("Processor :", platform.processor)
+```
+- The processor name
++ A function object such as `<function processor at 0x...>`
+- Nothing
+Why: Without `()` you refer to the function itself. Write `platform.processor()` to call it.
+
+Q: What does `psutil.cpu_count(logical=False)` return?
+- The number of logical cores
++ The number of physical cores
+- The CPU speed
+Why: `logical=True` counts logical cores, which can be more than the physical ones.
+
+Q: In which unit does `psutil.virtual_memory().total` give the RAM size?
+- GB
+- MB
++ Bytes
+Why: Divide by `1024 ** 3` to get GB.
+
+Q: What does this print for a machine with 16 GB of RAM?
+```python
+import psutil
+RAM = psutil.virtual_memory()
+print(RAM.total / (1024 ** 3), "GB")
+```
+- `17179869184 GB`
++ `16.0 GB`
+- `16 MB`
+Why: The total is 17179869184 bytes, and `1024 ** 3` bytes make one GB.
+
+Q: Which call gives the total, used and free size of the disk?
+- `psutil.virtual_memory()`
++ `psutil.disk_usage("/")`
+- `platform.machine()`
+Why: `virtual_memory()` is for RAM, and `disk_usage(path)` is for a disk.
+
+Q: What does `psutil.sensors_battery()` return on a computer that has no battery?
++ `None`
+- `0`
+- An empty list
+Why: Using `.power_plugged` on `None` raises an `AttributeError`, so check the value first.
+
+Q: `MarvellousClient.py` starts with `from MarvellousTools import *`. Where must `MarvellousTools.py` be?
+- Anywhere on the computer
++ In the same folder (or on Python's search path)
+- Inside `__pycache__`
+Why: Python looks for the module in the current folder and the places listed in `sys.path`.
+
+Q: With `import MarvellousTools`, how do you call its `filterX` function?
+- `filterX(CheckEven, Data)`
++ `MarvellousTools.filterX(CheckEven, Data)`
+- `import filterX`
+Why: With a plain `import` you reach the module's names through the module name.
+
 ## 12. Multitasking and concurrency
 
 Q: What is a process?
@@ -1046,6 +1338,206 @@ Q: When is `multiprocessing.Pool().map(fun, data)` useful?
 + To do a heavy calculation on many items at the same time
 - To print one line
 Why: A pool distributes the items over worker processes.
+
+Q: What does `threading.get_ident()` return?
+- The process ID
++ The ID of the thread that calls it
+- The number of threads
+Why: The process ID comes from `os.getpid()`.
+
+Q: What does this program show?
+```python
+import threading
+
+def Demo():
+    print("inside Demo :", threading.get_ident())
+
+def main():
+    print("inside Main :", threading.get_ident())
+    Demo()
+
+main()
+```
++ The same ID twice, because `Demo()` runs in the main thread
+- Two different IDs
+- Only the ID of `Demo`
+Why: Calling a function directly does not create a thread.
+
+Q: What does this program show?
+```python
+import threading
+
+def Demo():
+    print("inside Demo :", threading.get_ident())
+
+def main():
+    print("inside Main :", threading.get_ident())
+    t1 = threading.Thread(target=Demo)
+    t1.start()
+
+main()
+```
+- The same ID twice
++ Two different IDs, because `Demo` runs in a new thread
+- Only the ID of `Main`
+Why: `Thread(target=Demo)` followed by `start()` runs `Demo` in its own thread.
+
+Q: How many threads run in this program?
+```python
+t1 = threading.Thread(target=Demo)
+t2 = threading.Thread(target=Hello)
+t1.start()
+t2.start()
+```
+- 2
++ 3, counting the main thread
+- 1
+Why: The main thread keeps running while `t1` and `t2` run alongside it.
+
+Q: What is wrong with `threading.Thread(target=Demo())`?
+- Nothing
++ `Demo()` is called at once and its result (`None`) becomes the target
+- It starts two threads
+Why: Pass the function name without `()`: `target=Demo`.
+
+Q: What starts a thread?
+- Creating the `Thread` object
++ Calling `start()` on it
+- Calling `join()` on it
+Why: Creating the object only prepares the thread, and `start()` begins it.
+
+Q: Two threads are started one after the other. Is the order of their output guaranteed?
+- Yes, the first started always prints first
++ No, the order can change from run to run
+- Yes, they take turns
+Why: The system decides when each thread runs.
+
+Q: The main thread reaches the end of `main()` while `t1` is still running. What happens?
+- The program ends and `t1` is killed
++ Python waits for the thread (a non-daemon thread) to finish
+- An error is raised
+Why: Use `join()` when the main code needs the result before going on.
+
+Q: What does `time.perf_counter()` return?
+- The current date
++ A high-resolution clock value in seconds
+- The number of CPU cores
+Why: Take it before and after some work and subtract to get the time taken.
+
+Q: How do you measure the time taken by `SumEven(10000)` and `SumOdd(10000)`?
+- Add `sleep(1)` to both
++ Call `time.perf_counter()` before and after, then subtract
+- Print `SumEven`
+Why: `end_time - start_time` is the time that passed in between.
+
+Q: `SumEven` and `SumOdd` are called one after the other in a single thread. How long do they take together?
+- The time of the slower one
++ About the sum of the two times
+- No time at all
+Why: Each call runs only after the previous one has finished. Running them in two threads or processes is how to try to shorten this.
+
+Q: Why do threads often not make a CPU-heavy loop such as `SumEven(100000000)` faster in CPython?
+- Threads cannot run Python code
++ The Global Interpreter Lock lets only one thread run Python bytecode at a time
+- Threads share no memory
+Why: For CPU-heavy work, use `multiprocessing` so that each process has its own interpreter.
+
+Q: Two processes call `os.getpid()`. What do they print?
+- The same ID
++ Different IDs, because every process has its own PID
+- Nothing
+Why: Threads of one process share one PID, but each has its own thread ID.
+
+Q: What does `args=(900000)` do in `threading.Thread(target=SumEven, args=(900000))`?
+- Works the same as `args=(900000,)`
++ Raises a `TypeError` in the thread, because `(900000)` is an int, not a tuple
+- Starts two threads
+Why: A one-item `args` needs the comma: `args=(900000,)`.
+
+Q: In `MultiThread2.py`, `t1` and `t2` are created but `start()` is never called. What happens?
+- Both functions run
++ Neither `Add` nor `Sub` runs
+- Only `Add` runs
+Why: Creating a `Thread` only prepares it; `start()` begins it.
+
+Q: Why is the time too small if `end_time` is read right after `t1.start()` and `t2.start()`, with no `join()`?
+- Threads are always instant
++ The main thread does not wait, so it only measures the time to start the threads
+- `perf_counter()` stops working in threads
+Why: Call `t1.join()` and `t2.join()` before reading `end_time` to include the threads' work.
+
+Q: What is the correct order in `main()` to run and time two threads?
+- `join()`, `start()`, then read `end_time`
++ Read `start_time`, `start()` both, `join()` both, then read `end_time`
+- Read `end_time`, then `start()`
+Why: `join()` after `start()` makes the main thread wait for the work.
+
+Q: Which is the serial version of calling `Add(10, 11)` and `Sub(11, 10)` in `main()`?
++ Calling them one after the other, so `Sub` runs only after `Add` has finished
+- Starting a thread for each
+- Calling them from two processes
+Why: Serial processing finishes one task before the next begins; threads and processes make it parallel.
+
+Q: What does `os.getppid()` return?
+- The ID of the current process
++ The ID of the parent process that started the current one
+- The number of child processes
+Why: `os.getpid()` is the process ID and `os.getppid()` is the parent's ID.
+
+Q: `SumEven` runs in a `multiprocessing.Process` started by `main()`. What is its parent PID?
+- A new unrelated number
++ The PID of the main process
+- Always 1
+Why: The process that calls `start()` is the parent of the new process.
+
+Q: What does `multiprocessing.Pool()` do when you give it no number?
+- Starts one worker
++ Starts one worker process per CPU core
+- Starts one thread
+Why: The default pool size is `os.cpu_count()`.
+
+Q: What does `Pool().map(SumCube, [1000000, 2000000])` return?
+- Nothing
++ A list of results in the same order as the data
+- Only the largest result
+Why: `map` applies the function to every item, and the results keep the order of the input.
+
+Q: What do `pObj.close()` and `pObj.join()` do?
+- `close()` deletes the data and `join()` restarts the pool
++ `close()` stops new work being added and `join()` waits for the workers to finish
+- Both stop the workers immediately
+Why: Call `close()` first, then `join()`.
+
+Q: The workers of a `Pool` each print `os.getpid()`. What do you see?
+- The main process ID every time
++ Different IDs, none of them the main process ID
+Why: Each worker is its own process, so it has its own PID.
+
+Q: Why does a `Pool` give little gain for a very small calculation?
+- Pools only work with strings
++ Starting worker processes costs time, so each item must be heavy enough to pay it back
+- The pool refuses small data
+Why: Compare `perf_counter()` times for the serial loop and for `Pool().map` to see it.
+
+Q: What is `SumCube(5)`?
+```python
+def SumCube(no):
+    Sum = 0
+    for i in range(1, no + 1):
+        Sum = Sum + (i ** 3)
+    return Sum
+```
+- 15
+- 125
++ 225
+- 55
+Why: 1 + 8 + 27 + 64 + 125 = 225.
+
+Q: Why is `Pool().map(SumCube, Data)` a better fit than threads for `SumCube(4000000)`?
+- Threads cannot call functions
++ It is CPU-heavy, and separate processes avoid the Global Interpreter Lock
+- Pools use less memory
+Why: Threads suit waiting jobs; processes suit CPU-heavy work.
 
 ## 13. Debugging
 

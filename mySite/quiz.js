@@ -485,7 +485,7 @@ function reviewItem(result) {
   }
   const right = document.createElement("p");
   right.className = "right";
-  right.append(result.correct ? "Correct ✓ " : "Correct answer: ");
+  right.append("Correct answer: ");
   appendInlineText(right, result.options.find((option) => option.correct).text);
   li.append(right);
   if (result.question.why) {

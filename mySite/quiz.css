@@ -653,13 +653,6 @@
   font-size: 0.82rem;
 }
 
-.missed-list > li.is-right {
-  border-left: 3px solid var(--brand);
-}
-
-.missed-list > li.is-missed {
-  border-left: 3px solid var(--bad);
-}
 
 .result-hero {
   display: flex;
@@ -764,12 +757,27 @@
   margin: 2px 0 0;
 }
 
+/* The wrong and right answers are marked on their own lines, so a red card never sits around the correct answer. */
+.missed-list .yours,
+.missed-list .right {
+  padding-left: 10px;
+  border-left: 3px solid currentColor;
+}
+
 .missed-list .yours {
   color: var(--bad);
 }
 
+.missed-list .yours::before {
+  content: "✗ ";
+}
+
 .missed-list .right {
   color: var(--brand-dark);
+}
+
+.missed-list .right::before {
+  content: "✓ ";
 }
 
 .missed-list .why {
