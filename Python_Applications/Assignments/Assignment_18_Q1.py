@@ -9,9 +9,7 @@
 #   if Input Elements : 11 21 51 101 108 13
 #    Output is 315 on terminal
 
-
-from unittest import result
-
+ 
 
 def DataListAddition(dataList):
     total = 0
@@ -28,8 +26,8 @@ def main():
         UserVal = int(input("Enter element : "))
         storeData.append(UserVal)
 
-    result = DataListAddition(storeData)
-    print("Addition is :", result)
+    totalAddition = DataListAddition(storeData)
+    print("Addition is :", totalAddition)
 
 
 if __name__ == "__main__":
