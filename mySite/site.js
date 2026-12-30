@@ -12,11 +12,11 @@ const assignments = [
   { title: "Assignment 11", file: "Assignment_11.py", questions: 5, description: "Number programs: prime, digits, reverse, palindrome", date: "25 December" },
   { title: "Assignment 12", file: "Assignment_12.py", questions: 5, description: "Vowel check, factors, arithmetic, number series", date: "25 December" },
   { title: "Assignment 13", file: "Assignment_13.py", questions: 5, description: "Area, perfect number, binary, and grades", date: "25 December" },
-  { title: "Assignment 14", file: "Assignment_14.py", questions: 10, description: "Lambda functions", date: "29 December", hidden: true },
-  { title: "Assignment 15", file: "Assignment_15.py", questions: 10, description: "Lambda with map, filter, and reduce", date: "29 December", hidden: true },
-  { title: "Assignment 16", file: "Assignment_16.py", description: "Functions, conditions, loops, and strings", date: "30 December" },
-  { title: "Assignment 17", file: "Assignment_17.py", description: "Arithmetic module, patterns, and number programs", date: "30 December" },
-  { title: "Assignment 18", file: "Assignment_18.py", description: "Lists: sum, maximum, minimum, frequency, and primes", date: "30 December" },
+  { title: "Assignment 14", file: "Assignment_14.py", questions: 10, description: "Lambda functions", date: "29 December" },
+  { title: "Assignment 15", file: "Assignment_15.py", questions: 10, description: "Lambda with map, filter, and reduce", date: "29 December" },
+  { title: "Assignment 16", file: "Assignment_16.py", questions: 10, description: "Functions, conditions, loops, and strings", date: "30 December" },
+  { title: "Assignment 17", file: "Assignment_17.py", questions: 10, description: "Arithmetic module, patterns, and number programs", date: "30 December" },
+  { title: "Assignment 18", file: "Assignment_18.py", questions: 5, description: "Lists: sum, maximum, minimum, frequency, and primes", date: "30 December" },
 ];
 const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Python_Applications/Assignments";
 
@@ -79,7 +79,7 @@ if (assignmentTitle) {
   const assignment = assignments.find((item) => item.file === file);
   const questionCount = assignment?.questions ?? 0;
   const requested = Number(params.get("q"));
-  const question = Number.isInteger(requested) && requested >= 1 && requested <= questionCount ? requested : 0;
+  const question = questionCount ? (Number.isInteger(requested) && requested >= 1 && requested <= questionCount ? requested : 1) : 0;
   const questionFile = question ? assignment.file.replace(/\.py$/, `_Q${question}.py`) : file;
   const tabs = document.querySelector("#question-tabs");
   const eyebrow = document.querySelector("#assignment-eyebrow");
@@ -101,11 +101,11 @@ if (assignmentTitle) {
 
     if (questionCount) {
       const base = `assignment.html?file=${encodeURIComponent(assignment.file)}`;
-      const entries = [["All", 0], ...Array.from({ length: questionCount }, (_, i) => [`Q${i + 1}`, i + 1])];
+      const entries = Array.from({ length: questionCount }, (_, i) => [`Q${i + 1}`, i + 1]);
       for (const [label, number] of entries) {
         const tab = document.createElement("a");
         tab.className = "question-tab";
-        tab.href = number ? `${base}&q=${number}` : base;
+        tab.href = `${base}&q=${number}`;
         tab.textContent = label;
         if (number === question) {
           tab.setAttribute("aria-current", "page");
