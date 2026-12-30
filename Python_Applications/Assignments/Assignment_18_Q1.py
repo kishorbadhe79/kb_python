@@ -10,6 +10,9 @@
 #    Output is 315 on terminal
 
 
+from unittest import result
+
+
 def DataListAddition(dataList):
     total = 0
     for i in dataList:
@@ -18,14 +21,16 @@ def DataListAddition(dataList):
 
 
 def main():
-    size = int(input("Number of elements : "))
-    dataToStore = []
-    for i in range(size):
-        dataToStore.append(int(input("Enter element : ")))
+    totalnum = int(input("total Numbers you want to add:"))
+    storeData = []
 
-    print("Addition is :", DataListAddition(dataToStore))
+    for i in range(totalnum):
+        UserVal = int(input("Enter element : "))
+        storeData.append(UserVal)
+
+    result = DataListAddition(storeData)
+    print("Addition is :", result)
 
 
 if __name__ == "__main__":
     main()
-

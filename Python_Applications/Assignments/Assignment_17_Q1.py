@@ -4,23 +4,9 @@
 #    Write one python program which calls all the functions from Arithmetic module
 #    by accepting the parameters from user.
 
-# Arithmetic.py  (kept in this file so it runs on its own; in a real module these
-# four functions live in Arithmetic.py and the client uses "import Arithmetic")
 
-def Add(no1, no2):
-    return no1 + no2
-
-
-def Sub(no1, no2):
-    return no1 - no2
-
-
-def Mult(no1, no2):
-    return no1 * no2
-
-
-def Div(no1, no2):
-    return no1 / no2
+from Assignment_17_Q1_Arithmetic import Add, Sub, Mult, Div
+# from Assignment_17_Q1_Arithmetic import *
 
 
 def main():

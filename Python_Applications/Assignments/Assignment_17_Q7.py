@@ -9,8 +9,8 @@
 
 def RepeatedNumbers(no):
     for row in range(no):
-        for col in range(1, no + 1):
-            print(col, end=" ")
+        for i in range(1, no + 1):
+            print(i, end=" ")
         print()
 
 

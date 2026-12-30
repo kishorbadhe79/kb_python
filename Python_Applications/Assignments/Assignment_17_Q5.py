@@ -1,14 +1,13 @@
 
 # 5. Write a program which accepts one number from user and checks whether number is prime or not.
 #    Input: 5     Output: It is Prime Number
+#    Prime number is a number which is greater than 1 and divisible only by 1 and itself
+#       Example: Prime numbers are 2, 3, 5, 7, 11, ...
 
 def ChkPrime(no):
-    if no < 2:
-        return False
-    for i in range(2, int(no ** 0.5) + 1):
-        if no % i == 0:
-            return False
-    return True
+    pass
+    # ... asfslsfkj aslkjf asalkdsjfl 
+    # Not able to solve ... will take some help and try later on my own
 
 
 def main():

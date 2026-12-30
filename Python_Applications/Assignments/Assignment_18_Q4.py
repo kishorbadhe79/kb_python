@@ -5,6 +5,43 @@
 #    Element to search : 5
 #    Output: 3
 
+
+def searchVal(newVal, UserListInput):
+    count = 0
+    for i in range(len(UserListInput)):
+        if UserListInput[i] == newVal:
+            count += 1
+    return count
+ 
+def main():
+    totalNum = int(input("Number of elements : ")) 
+    UserListInput = [] 
+
+    for i in range(totalNum):
+        userVal = int(input(f"Enter number for {i+1}"))
+        UserListInput.append(userVal)
+
+
+    newVal = int(input("Element to search : "))
+
+    result = searchVal(newVal,UserListInput)
+    print("Frequency is :", result)
+
+
+
+
+
+
+
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+"""
 def Frequency(data, search):
     count = 0
     for no in data:
@@ -25,3 +62,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+"""

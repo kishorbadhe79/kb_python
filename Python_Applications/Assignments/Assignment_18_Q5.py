@@ -4,7 +4,9 @@
 #   and passes each number to ChkPrime() function which is part of user defined module
 #    named as MarvellousNum. Name of the function from main python file should be ListPrime().
 #    Input Elements : 13 5 45 7 4 56 10 34 2 5 8
-#    Output comming as 32 (13 + 5 + 7 + 2 + 5) ... not 54
+
+
+#    Output comming as 32 (13 + 5 + 7 + 2 + 5) ... not 54... may be i missed something :()
 
 
 def ChkPrime(no):
