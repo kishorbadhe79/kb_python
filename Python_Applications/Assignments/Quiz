@@ -408,6 +408,26 @@ Q: Which of these is a tuple?
 - `"11"`
 Why: A trailing comma is allowed in a tuple, and `(11, 10,)` has two items.
 
+Q: A program reads `13 5 45 7 4 56` into a list. What is the sum?
+- 120
++ 130
+- 56
+- 6
+Why: 13 + 5 + 45 + 7 + 4 + 56 = 130.
+
+Q: Which expression counts how many times `5` appears in the list `data`?
+- `len(5)`
++ `data.count(5)`
+- `data.sum(5)`
+- `count(data)`
+Why: `list.count(x)` returns the frequency of `x`.
+
+Q: Why should a hand-written maximum start with `largest = data[0]` rather than `0`?
+- `0` is not a number
++ If every item is negative, `0` would wrongly stay as the maximum
+- A list cannot be compared with `0`
+Why: Starting from a real item of the list always gives a correct answer.
+
 ## 5. Input, output, arithmetic
 
 Q: What type does `input()` give back?
@@ -761,6 +781,40 @@ Q: How does a `while True:` loop normally end?
 + A `break` (or `return`) inside the loop runs
 - Python stops it after 100 rounds
 Why: The condition is always true, so something inside the loop has to leave it.
+
+Q: For `12`, what does a sum-of-factors program (excluding 12 itself) return?
+- 12
++ 16
+- 28
+- 6
+Why: 1 + 2 + 3 + 4 + 6 = 16.
+
+Q: Which line gives the last digit of `no`?
+- `no // 10`
++ `no % 10`
+- `no / 10`
+- `no ** 10`
+Why: `% 10` is the remainder after dividing by 10, which is the last digit. `// 10` removes it.
+
+Q: What does this code print for `no = 3`?
+```python
+for row in range(1, no + 1):
+    for col in range(1, row + 1):
+        print(col, end=" ")
+    print()
+```
+- Three rows of `1 2 3`
++ `1`, then `1 2`, then `1 2 3` on separate rows
+- `3` on one row
+- `1 2 3` once
+Why: The inner loop runs up to the row number, so each row is longer; the bare `print()` ends the row.
+
+Q: What does `print("*", end=" ")` do differently from `print("*")`?
+- It prints two stars
++ It stays on the same line and ends with a space instead of a new line
+- It prints nothing
+- It raises `TypeError`
+Why: `end` replaces the default newline.
 
 ## 8. Functions
 
@@ -1539,7 +1593,148 @@ Q: Why is `Pool().map(SumCube, Data)` a better fit than threads for `SumCube(400
 - Pools use less memory
 Why: Threads suit waiting jobs; processes suit CPU-heavy work.
 
-## 13. Debugging
+## 13. Command-line arguments
+
+Q: What does `sys.argv[0]` hold?
+- The first argument typed by the user
++ The name of the script being run
+- The number of arguments
+- The Python version
+Why: The real arguments start at `sys.argv[1]`.
+
+Q: What does `len(sys.argv)` return for `python3 CommandLine3.py 11 21 Pune`?
+- 3
++ 4
+- 2
+- 1
+Why: The script name counts as one item, plus three arguments.
+
+Q: What type is `sys.argv`?
+- `tuple`
+- `str`
++ `list`
+- `dict`
+Why: It is a list of strings.
+
+Q: What does this print when run as `python3 AdditionCLA.py 10 20`?
+```python
+import sys
+
+No1 = sys.argv[1]
+No2 = sys.argv[2]
+print(No1 + No2)
+```
+- 30
++ 1020
+- `TypeError`
+- 10 20
+Why: Command-line arguments are strings, so `+` joins them. Use `int()` first to add numbers.
+
+Q: Which error do you get from `sys.argv[2]` when only one argument was passed?
+- `ValueError`
++ `IndexError`
+- `NameError`
+- `KeyError`
+Why: The list has no item at index 2.
+
+Q: Why does a script check `len(sys.argv)` before using the arguments?
++ To report missing or extra arguments clearly instead of crashing
+- To make the script faster
+- Because `sys.argv` is empty otherwise
+Why: Checking the count first lets you print a helpful message and `return`.
+
+## 14. Exceptions
+
+Q: What happens to `10 / 0` that is not handled?
+- It returns `0`
+- It returns `None`
++ The program stops with `ZeroDivisionError`
+- It prints `inf`
+Why: Dividing by zero raises an exception.
+
+Q: Which block runs only when the `try` block finished with no error?
+- `except`
++ `else`
+- `finally`
+- `elif`
+Why: `else` is skipped when an exception was caught.
+
+Q: Which block runs whether or not an error happened?
+- `else`
+- `except`
++ `finally`
+- `try`
+Why: `finally` is used for cleanup that must always happen.
+
+Q: Which exception does `int("A")` raise?
+- `ZeroDivisionError`
+- `TypeError`
++ `ValueError`
+- `IndexError`
+Why: The text cannot be converted to an integer.
+
+Q: What does this print for the inputs `8` and `0`?
+```python
+try:
+    No1 = int(input())
+    No2 = int(input())
+    print(No1 / No2)
+except ZeroDivisionError:
+    print("Unable to divide by 0")
+except ValueError:
+    print("Not a number")
+else:
+    print("Done")
+finally:
+    print("Bye")
+```
+- `Done` then `Bye`
++ `Unable to divide by 0` then `Bye`
+- `Not a number` then `Bye`
+- Only `Unable to divide by 0`
+Why: The `except ZeroDivisionError` block runs, `else` is skipped, and `finally` always runs.
+
+Q: Why is `Ans = 0` set before the `try` block in the division demo?
+- `try` needs a variable first
++ So the name exists if the division fails and later code prints it
+- It makes the division faster
+Why: Without it, printing `Ans` after a failed division would raise `NameError`.
+
+## 15. Task scheduling
+
+Q: Which third-party module is used to run a function every few seconds?
+- `threading`
++ `schedule`
+- `platform`
+- `sys`
+Why: Install it with `pip install schedule`.
+
+Q: What does `schedule.every(5).seconds.do(Display)` do?
+- Calls `Display()` immediately
++ Registers `Display` to run every 5 seconds
+- Waits for 5 seconds and exits
+- Starts a new process
+Why: It only registers the job. The loop with `run_pending()` is what runs it.
+
+Q: Why is `Display` written without brackets in `.do(Display)`?
+- Brackets are not allowed
++ The scheduler needs the function itself, to call it later
+- It makes the function run twice
+Why: `Display()` would run now and pass its result (`None`) to the scheduler.
+
+Q: What keeps a scheduler script alive and runs the due jobs?
+- `print()` in `main()`
++ A `while True` loop that calls `schedule.run_pending()`
+- `import time`
+Why: Without the loop the program ends straight after registering the job.
+
+Q: Why is `time.sleep(2)` used inside the scheduler loop?
+- To make jobs run twice
++ So the loop does not use the whole CPU while waiting
+- It is required by `schedule.every()`
+Why: The loop only needs to check for due jobs now and then.
+
+## 16. Debugging
 
 Q: Which error do you get from `"5" + 3`?
 - `ValueError`

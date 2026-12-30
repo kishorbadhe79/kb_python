@@ -13,13 +13,16 @@ const AI_BRIDGES = {
   10: "map, filter and reduce are the same idea as pandas apply, boolean masks and aggregations. Lambdas appear everywhere in pandas: df['x'].apply(lambda v: v * 2).",
   11: "import numpy as np and import pandas as pd use the forms you just practised. The __main__ guard keeps training scripts importable, and your own modules become helpers shared across notebooks.",
   12: "Training on many cores is multiprocessing in practice: data loaders, parallel cross-validation and Pool().map over files. Threads suit waiting jobs such as downloading data.",
-  13: "Reading a traceback from the bottom up is the same skill you need for shape mismatches and type errors when training models.",
-  14: "Each exercise maps to a step in a real data workflow: ingest, branch, repeat, transform, aggregate.",
+  13: "Training and data scripts run from a terminal or a scheduler, so options such as a file name, an epoch count or a learning rate arrive through sys.argv (and argparse in larger tools).",
+  14: "Real data is messy: missing files, bad values and dropped connections. try/except/finally keeps a long pipeline or training job from dying on one bad record, and lets you log it.",
+  15: "Pipelines are rarely run by hand. Scheduled jobs refresh datasets, retrain models and send reports, whether through the schedule module, cron or tools such as Airflow.",
+  16: "Reading a traceback from the bottom up is the same skill you need for shape mismatches and type errors when training models.",
+  17: "Each exercise maps to a step in a real data workflow: ingest, branch, repeat, transform, aggregate, then automate.",
 };
 
 const NEXT_STEPS = [
   ["Files, JSON & CSV", "Read and write the data you will analyse."],
-  ["Errors & exceptions", "Handle bad input without crashing."],
+  ["Logging & argparse", "Report what an automation script does and read its options."],
   ["Comprehensions & generators", "Write loops, filters and maps in one clear line."],
   ["Classes & objects", "Understand how libraries expose their APIs."],
   ["NumPy & pandas", "Replace loops with fast vectorised operations."],

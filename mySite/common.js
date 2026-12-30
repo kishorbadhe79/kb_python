@@ -1,4 +1,4 @@
-const BASE_URL = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Assignments";
+const BASE_URL = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Python_Applications/Assignments";
 
 const KEYWORDS = "def|return|if|elif|else|for|while|in|import|from|as|pass|and|or|not|True|False|None|global|class|try|except|with|lambda";
 const BUILTINS = "print|input|int|float|str|len|range|type|id|list|set|dict|tuple";
@@ -101,7 +101,7 @@ function makeCodeBlock(source) {
 
 async function fetchText(name) {
   const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
-  const local = new URL(`../Assignments/${name}`, location.href).href;
+  const local = new URL(`../Python_Applications/Assignments/${name}`, location.href).href;
   const remote = `${BASE_URL}/${encodeURIComponent(name)}`;
   const sources = isLocal ? [local, remote] : [remote, local];
   const failures = [];

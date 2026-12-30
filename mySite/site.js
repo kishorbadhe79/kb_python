@@ -14,8 +14,11 @@ const assignments = [
   { title: "Assignment 13", file: "Assignment_13.py", questions: 5, description: "Area, perfect number, binary, and grades", date: "25 December" },
   { title: "Assignment 14", file: "Assignment_14.py", questions: 10, description: "Lambda functions", date: "29 December", hidden: true },
   { title: "Assignment 15", file: "Assignment_15.py", questions: 10, description: "Lambda with map, filter, and reduce", date: "29 December", hidden: true },
+  { title: "Assignment 16", file: "Assignment_16.py", description: "Functions, conditions, loops, and strings", date: "30 December" },
+  { title: "Assignment 17", file: "Assignment_17.py", description: "Arithmetic module, patterns, and number programs", date: "30 December" },
+  { title: "Assignment 18", file: "Assignment_18.py", description: "Lists: sum, maximum, minimum, frequency, and primes", date: "30 December" },
 ];
-const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Assignments";
+const assignmentBaseUrl = "https://raw.githubusercontent.com/kishorbadhe79/kb_python/main/Python_Applications/Assignments";
 
 const assignmentList = document.querySelector("#assignment-list");
 
@@ -114,7 +117,7 @@ if (assignmentTitle) {
 
     status.textContent = "Loading assignment…";
     const remotePath = `${assignmentBaseUrl}/${encodeURIComponent(questionFile)}`;
-    const localPath = new URL(`../Assignments/${encodeURIComponent(questionFile)}`, location.href).href;
+    const localPath = new URL(`../Python_Applications/Assignments/${encodeURIComponent(questionFile)}`, location.href).href;
     const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
     originalFile.href = remotePath;
     originalFile.hidden = false;

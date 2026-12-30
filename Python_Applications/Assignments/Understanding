@@ -1,6 +1,6 @@
 # Python Practicals: Overall Understanding
 
-Notes built from the tuition notes and assignments in the `Documents` folder (Marvellous Infosystems), plus the `kb_python` practicals. To revise, predict each output, run it, then change one input and run it again.
+Notes built from the tuition notes and assignments in the `Documents` folder (Marvellous Infosystems), plus the `kb_python` practicals and the `Automations` scripts (command-line arguments, exceptions and task scheduling). To revise, predict each output, run it, then change one input and run it again.
 
 Python is open source, readable and cross-platform. It supports procedural, object-oriented and functional styles; most of these exercises are procedural, with a functional taste from `lambda`, `map`, `filter` and `reduce`.
 
@@ -175,6 +175,31 @@ del student["Marks"]          # delete
 - Dictionary keys must be immutable (hashable), so a list cannot be a key. Duplicate keys are not allowed: in `{1: "One", 1: "ONE"}` the last value wins.
 - `range(5)` is not a list; `list(range(5))` is `[0, 1, 2, 3, 4]`. It stores only start, stop and step, so it uses little memory.
 
+### Working with a list of numbers
+
+A common exercise is to read `N` numbers into a list and then calculate one answer from it:
+
+```python
+def main():
+    size = int(input("Number of elements : "))
+    data = []
+    for i in range(size):
+        data.append(int(input("Enter element : ")))
+
+    total = 0
+    for no in data:
+        total += no                    # sum: 13 5 45 7 4 56 -> 130
+
+    print("Maximum :", max(data))      # 56 for 13 5 45 7 4 56 34
+    print("Minimum :", min(data))      # 5 for 13 5 45 7
+    print("Frequency of 5 :", data.count(5))
+```
+
+- Sum, maximum, minimum and frequency all follow the accumulator pattern: set a starting value (`total = 0`, `count = 0`), then update it for each item. `sum()`, `max()`, `min()` and `list.count()` do the same job in one call.
+- For a hand-written maximum, start with the first item (`largest = data[0]`), not with `0`, otherwise a list of negative numbers gives the wrong answer.
+- `input().split()` reads all the elements from one line: `data = [int(x) for x in input().split()]`.
+- Add only the primes by calling a helper for each item. Put the helper `ChkPrime()` in your own module (`MarvellousNum.py`), import it, and keep the list logic in a function such as `ListPrime()`. For `13 5 45 7 4 56 10 34 2 5 8` the primes are `13, 5, 7, 2, 5`, which add up to 32 (the printed sample answer of 54 does not match its own working).
+
 ## 5. Input, output, arithmetic
 
 `input()` always returns a string, because it reads text typed by the user. Convert before calculating:
@@ -321,6 +346,74 @@ print("Even numbers:", count)   # 3
 ```
 
 Set an accumulator (`total`, `count`) before the loop and update it inside. Iterate over values when you do not need the index.
+
+### Number programs
+
+```python
+def Factorial(no):
+    result = 1
+    for i in range(1, no + 1):
+        result *= i
+    return result                 # Factorial(5) -> 120
+
+def SumFactors(no):
+    total = 0
+    for i in range(1, no // 2 + 1):
+        if no % i == 0:
+            total += i
+    return total                  # SumFactors(12) -> 16  (1+2+3+4+6)
+
+def IsPrime(no):
+    if no < 2:
+        return False
+    for i in range(2, int(no ** 0.5) + 1):
+        if no % i == 0:
+            return False
+    return True
+
+def CountDigits(no):
+    count = 0
+    while no > 0:
+        count += 1
+        no //= 10
+    return count                  # 5187934 -> 7
+
+def SumDigits(no):
+    total = 0
+    while no > 0:
+        total += no % 10          # last digit
+        no //= 10                 # drop the last digit
+    return total                  # 5187934 -> 37
+```
+
+- A factor of `no` divides it exactly, so the sum of factors only needs to check up to `no // 2` (the number itself is not counted).
+- A prime has no divisor between 2 and its square root. `0` and `1` are not prime.
+- `% 10` gives the last digit and `// 10` removes it, which is the loop behind counting, adding and reversing digits.
+
+### Printing patterns
+
+A pattern uses a nested loop: the outer loop counts rows and the inner loop prints one row. `print(..., end=" ")` stays on the same line, and a bare `print()` ends the row.
+
+```python
+no = 5
+
+for row in range(no):                  # square of stars
+    for col in range(no):
+        print("*", end=" ")
+    print()
+
+for row in range(no, 0, -1):           # shrinking triangle: 5 stars, then 4 ...
+    for col in range(row):
+        print("*", end=" ")
+    print()
+
+for row in range(1, no + 1):           # growing numbers: 1 / 1 2 / 1 2 3 ...
+    for col in range(1, row + 1):
+        print(col, end=" ")
+    print()
+```
+
+For a square, both loops run `no` times. For a triangle, the inner loop depends on the row number. To get `1 2 3 4 5` on every row, the inner loop prints `col` and always runs to `no`.
 
 ## 8. Functions
 
@@ -570,6 +663,8 @@ Run directly, all four lines print. Imported, only the first two print and `Disp
 
 ### Using your own module and system information
 
+A typical exercise is an `Arithmetic.py` module with `Add()`, `Sub()`, `Mult()` and `Div()`, each taking two numbers. The client file imports it, reads two numbers and calls every function: `import Arithmetic`, then `Arithmetic.Add(a, b)`. Keep `input()` in the client, not in the module, so the module stays reusable. The same idea works for `MarvellousNum.py` with a `ChkPrime()` helper.
+
 `from MarvellousTools import *` brings every function of your own module into the client file (`MarvellousClient.py`), which must sit in the same folder. For a user-defined module with a few functions this is convenient, but `import MarvellousTools` keeps names clearer.
 
 `psutil` is a third-party module (`pip install psutil`) and `platform` is built in. Together they report the machine:
@@ -731,7 +826,123 @@ def main():
 
 Extra note: in CPython the Global Interpreter Lock lets only one thread run Python bytecode at a time. Threads therefore help most with waiting jobs (files, network), and processes help most with CPU-heavy work.
 
-## 13. Debugging
+## 13. Command-line arguments
+
+An automation script is run from a terminal and receives its inputs as arguments, instead of asking with `input()`. Python collects them in `sys.argv`, a list of strings.
+
+```python
+import sys
+
+def main():
+    print(sys.argv[0])        # the script's own file name
+    print(sys.argv[1])        # first argument
+    print(len(sys.argv))      # 4 for: python3 CommandLine3.py 11 21 Pune
+    print(type(sys.argv))     # <class 'list'>
+```
+
+- `sys.argv[0]` is always the script name, so the real arguments start at index 1 and `len(sys.argv)` is the number of arguments plus one.
+- Every argument is text. `sys.argv[1] + sys.argv[2]` for `10` and `20` gives `"1020"`; convert with `int()` first (`AdditionCLAX.py`) to get `30`.
+- Asking for `sys.argv[2]` when only one argument was passed raises `IndexError`, and `int("abc")` raises `ValueError`.
+
+### Checking the arguments
+
+Validate before you use them, and tell the user what to do:
+
+```python
+import sys
+
+def main():
+    if len(sys.argv) == 1:
+        print("Blank - Unable to proceed")
+        print("Use --h for HELP and --u for USAGE")
+        return
+
+    if len(sys.argv) == 2:
+        if sys.argv[1] in ("--h", "--H"):
+            print("for division enter 2 numbers separated by space")
+            print(f"Example: python3 {sys.argv[0]} 21 7")
+        elif sys.argv[1] in ("--u", "--U"):
+            print(f"Usage: python3 {sys.argv[0]} 21 7")
+        else:
+            print("Invalid flag: use either --h or --u")
+        return
+
+    if len(sys.argv) != 3:
+        print("Invalid inputs.. check Arguments")
+        return
+
+    print("Division is :", int(sys.argv[1]) / int(sys.argv[2]))
+```
+
+- Check the count first, then the flags, then convert. Each `return` stops the function once the user has been told what is wrong.
+- `--h` (help) and `--u` (usage) are conventions: a good script explains itself when run without proper inputs.
+- `print("-" * 37)` repeats a string, which is an easy way to draw banners around the output.
+
+## 14. Exceptions
+
+An **exception** is an error that happens while the program runs. Without handling it, the program stops with a traceback. `ExceptionDemo1.py` divides two numbers and crashes with `ZeroDivisionError` for `10 / 0` or `ValueError` for `int("A")`.
+
+```python
+def main():
+    Ans = 0
+    try:
+        No1 = int(input("enter 1st number : "))
+        No2 = int(input("enter 2nd number : "))
+        Ans = No1 / No2
+    except ZeroDivisionError:
+        print("Unable to divide by 0")
+    except ValueError:
+        print("Unable to divide by non integer like A - Z")
+    else:
+        print("Division is :", Ans)
+    finally:
+        print("Inside finally block: runs always")
+```
+
+| Block | When it runs |
+| --- | --- |
+| `try` | The code that might fail |
+| `except SomeError` | Only if that error happened in `try` |
+| `else` | Only if `try` finished with no error |
+| `finally` | Always, whether or not there was an error (cleanup) |
+
+- Put one `except` per kind of error, most specific first. Python runs the first one that matches.
+- Initialise `Ans = 0` before `try`. If the division fails, any code after the block that prints `Ans` would otherwise hit a `NameError`. In `ExceptionDemo_try.py` a failed division still prints `Division is : 0`; moving the print into `else` fixes that.
+- `//` (floor division) also raises `ZeroDivisionError` for a zero divisor.
+- Catch only the errors you expect. A bare `except:` hides real bugs.
+
+## 15. Task scheduling
+
+Automation means a script runs by itself at set times. The third-party `schedule` module (`pip install schedule`) registers a function to run every so often.
+
+```python
+import schedule
+import datetime
+import time
+
+def Display():
+    print("Jay Ganesh...")
+
+def main():
+    print("Inside Task Scheduler :", datetime.datetime.now())
+
+    schedule.every(5).seconds.do(Display)    # register, do not call
+
+    while True:
+        schedule.run_pending()               # run what is due
+        time.sleep(2)
+
+if __name__ == "__main__":
+    main()
+```
+
+- `datetime.datetime.now()` gives the current date and time.
+- `schedule.every(5).seconds.do(Display)` only **registers** the job, and `Display` has no brackets because you pass the function, not its result. On its own it never runs (`TaskScheduler3.py` finishes without printing).
+- The `while True` loop with `schedule.run_pending()` keeps the program alive and runs any job that is due. `time.sleep(2)` stops it using the whole CPU, so the job runs at the first check after 5 seconds, not exactly on 5.
+- Stop the script with `Ctrl + C`.
+- The same pattern drives real automation: backups, report mails and data downloads.
+
+## 16. Debugging
 
 - **String concatenation:** convert `input()` before arithmetic.
 - **Wrong branch:** check the operator and test exact boundaries.
@@ -739,6 +950,7 @@ Extra note: in CPython the Global Interpreter Lock lets only one thread run Pyth
 - **Endless `while`:** change the condition inside the loop.
 - **`IndexError`:** keep indexes between `0` and `len(data) - 1`.
 - **`TypeError`:** check argument count, value types, and whether you changed a tuple or string.
+- **`ZeroDivisionError`:** check the divisor before dividing, or catch it with `try`/`except`.
 - **`ValueError`:** check conversions such as `int(input(...))`.
 - **`NameError`:** the name does not exist in this scope or is misspelt.
 - **Import error:** check spelling, file location and the imported name.
@@ -746,7 +958,7 @@ Extra note: in CPython the Global Interpreter Lock lets only one thread run Pyth
 
 Routine: identify input, processing and expected output; write the simplest version; run a normal case, a boundary case and bad input; read the traceback from the bottom up; change one thing at a time. Check syntax with `python -m py_compile file.py`, run with `python file.py`.
 
-## 14. Practice patterns
+## 17. Practice patterns
 
 Write these from memory, then compare with the tuition assignments:
 
@@ -762,5 +974,11 @@ Write these from memory, then compare with the tuition assignments:
 10. Report the processor, cores, RAM and disk size with `platform` and `psutil`.
 11. Add the even and odd numbers below a limit in two threads, then in two processes, and time each with `perf_counter()` after `join()`.
 12. Find the sum of cubes `1³ + 2³ + … + n³` for a list of numbers serially and with `Pool().map`, and compare the times.
+13. Read `N` numbers into a list and print their sum, maximum, minimum and the frequency of one value.
+14. Print a square, a shrinking triangle and a `1 / 1 2 / 1 2 3` number triangle for a number.
+15. Build an `Arithmetic` module with `Add`, `Sub`, `Mult` and `Div`, and call it from a client file.
+16. Add two numbers from the command line with `sys.argv`, and handle a missing argument, `--h` and `--u`.
+17. Divide two numbers with `try`, `except ZeroDivisionError`, `except ValueError`, `else` and `finally`.
+18. Use the `schedule` module to run a `Display()` function every 5 seconds.
 
-Together: **sequence** runs steps in order, **selection** chooses a path, **iteration** repeats work, **functions** package tasks, **lambdas** keep tiny ones short, and **modules** organise everything into files.
+Together: **sequence** runs steps in order, **selection** chooses a path, **iteration** repeats work, **functions** package tasks, **lambdas** keep tiny ones short, **modules** organise everything into files, **exceptions** keep a script running on bad input, and **scheduling** runs it on its own.
